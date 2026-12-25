@@ -141,8 +141,8 @@ img {
 
 /* Sculpted chunky 8-bit pixel cloud perch sitting directly under App Icon & Download! */
 .perch-cloud-art {
-  width: 264px;
-  height: 58px;
+  width: 220px;
+  height: 54px;
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100% 100%;
@@ -152,8 +152,8 @@ img {
 }
 
 .perch-cloud-sm {
-  width: 214px;
-  height: 54px;
+  width: 204px;
+  height: 52px;
 }
 
 .pill-mono {
@@ -248,7 +248,7 @@ img {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 0 0 68px;
+  padding: 0 0 46px;
   background: linear-gradient(180deg, #cbe7ff 0%, #e4f3ff 38%, #f5f9ff 72%, var(--bg-cream) 100%);
 }
 
@@ -270,38 +270,38 @@ img {
 }
 
 .dc-1 {
-  top: 86px;
+  top: 76px;
   left: -150px;
-  width: 138px;
-  height: 52px;
-  opacity: 0.92;
+  width: 132px;
+  height: 50px;
+  opacity: 0.88;
   animation: drift-right 44s linear -12s infinite;
 }
 
 .dc-2 {
-  top: 138px;
+  top: 118px;
   right: -140px;
-  width: 110px;
-  height: 42px;
-  opacity: 0.82;
+  width: 108px;
+  height: 40px;
+  opacity: 0.78;
   animation: drift-left 38s linear -18s infinite;
 }
 
 .dc-3 {
-  top: 196px;
+  top: 164px;
   left: -150px;
-  width: 154px;
-  height: 58px;
-  opacity: 0.72;
+  width: 140px;
+  height: 52px;
+  opacity: 0.48;
   animation: drift-right 56s linear -34s infinite;
 }
 
 .dc-4 {
-  top: 256px;
+  top: 224px;
   right: -150px;
-  width: 118px;
-  height: 44px;
-  opacity: 0.68;
+  width: 112px;
+  height: 42px;
+  opacity: 0.44;
   animation: drift-left 48s linear -9s infinite;
 }
 
@@ -368,8 +368,21 @@ img {
 .cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.zip-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.zip-link:hover {
+  color: var(--ink);
 }
 
 .stats-strip {
@@ -792,7 +805,7 @@ img {
 
 /* Sections (Open, seamless air — zero heavy horizontal border lines!) */
 .section {
-  padding: 54px 0 64px;
+  padding: 40px 0 48px;
 }
 
 .section-open-sky {
@@ -831,6 +844,47 @@ img {
   margin: 0;
   color: var(--ink-soft);
   font-size: 15px;
+}
+
+/* 3 Crisp Unboxed Pillars on Exposed Pixel Brick Ledges */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+
+.pillar-item {
+  padding: 6px 4px 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' shape-rendering='crispEdges'%3E%3Crect x='0' y='2' width='10' height='3' fill='%23d89c6a'/%3E%3Crect x='0' y='2' width='10' height='1' fill='%23ebc095'/%3E%3Crect x='11' y='2' width='10' height='3' fill='%23c98755'/%3E%3Crect x='11' y='2' width='10' height='1' fill='%23e2b082'/%3E%3Crect x='25' y='2' width='8' height='3' fill='%23e2b082'/%3E%3Crect x='46' y='2' width='9' height='3' fill='%23d89c6a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 210px 21px;
+}
+
+.pillar-item h3 {
+  margin: 12px 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pillar-item p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.section-head-row {
+  max-width: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-head-row .shots-tabs {
+  margin-bottom: 0;
 }
 
 /* UNBOXED Open Pixel-Brick Ledge Surfaces (No 4-sided enclosed boxes!) */
@@ -2086,6 +2140,7 @@ code {
 /* Responsive */
 @media (max-width: 880px) {
   .hero-grid,
+  .pillars-grid,
   .bento-grid,
   .install-grid {
     grid-template-columns: 1fr;

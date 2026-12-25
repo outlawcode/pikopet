@@ -63,16 +63,13 @@
     }
   }
 
-  // 2. Interactive Animated Pixel Pet Hero Stage (Uses REAL 32x32 sprite sheets!)
+  // 2. Interactive Animated Pixel Pet Hero Stage (5 compact iconic pets in 1 clean row!)
   const FEATURED_PETS = [
     { id: "corgi", name: "Corgi" },
     { id: "mochi", name: "Mochi" },
     { id: "kero", name: "Kero" },
     { id: "pingu", name: "Pingu" },
     { id: "finn", name: "Finn" },
-    { id: "draco", name: "Draco" },
-    { id: "bipboop", name: "Bipboop" },
-    { id: "raccoon", name: "Bandit" },
   ];
 
   const MODE_CONFIG = {
@@ -634,7 +631,6 @@
         <button type="button" class="pet-tile ${pet.id === selectedRosterID ? "active" : ""}" data-id="${pet.id}">
           <img src="assets/pets/${pet.id}.png" alt="${pet.name}" class="px-art" loading="lazy" />
           <strong>${pet.name}</strong>
-          <span>${pet.species}</span>
         </button>`
       )
       .join("");
