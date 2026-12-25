@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "releaseDate": "2026-12-25",
+  "notes": "Initial macOS release with 30 pixel companions, 120 unique idle quirks, pixel RPG alerts, and built-in automatic updates.",
+  "downloadURL": "https://github.com/outlawcode/pikopet/releases/download/v1.0.0/PikoPet-1.0.0.zip",
+  "releasePageURL": "https://github.com/outlawcode/pikopet/releases/tag/v1.0.0",
+  "sha256": "cedadc9d26c535c88d248c77223f1d66ca56609cb0413b7b7c1341e65d010132"
+}
