@@ -9,7 +9,7 @@ A lightweight native 8-bit desktop companion for macOS that quietly watches back
 [![Downloads](https://img.shields.io/github/downloads/outlawcode/pikopet/total?style=flat-square&color=E88B38&label=Downloads)](https://github.com/outlawcode/pikopet/releases)
 [![Latest Release](https://img.shields.io/github/v/release/outlawcode/pikopet?style=flat-square&color=222428&label=Version)](https://github.com/outlawcode/pikopet/releases/latest)
 ![Platform](https://img.shields.io/badge/macOS-14%2B-595C63?style=flat-square&logo=apple&logoColor=white)
-![Companions](https://img.shields.io/badge/Companions-30%20Pixel%20Pets-4BB556?style=flat-square)
+![Companions](https://img.shields.io/badge/Companions-45%20Pixel%20Pets-4BB556?style=flat-square)
 
 **[Download PikoPet v1.0.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg)** · **[Direct Archive (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.zip)** — Native Swift & SwiftUI for macOS 14+
 
@@ -21,16 +21,16 @@ A lightweight native 8-bit desktop companion for macOS that quietly watches back
 
 - **Cross-App Background Watcher:** Automatically detects heavy background tasks settling down (builds, renders, exports, scripts via native Darwin CPU monitoring), newly completed files in `~/Downloads`, Dock unread badges, and background window title changes (for AI chats, web tools, or terminals marked **Watch Window**).
 - **Cartoony 8-Bit RPG Alerts & Multi-Task Stack:** Finished jobs pop up as crisp pixel speech bubbles with one-click jump-to-app or reveal-in-Finder. When multiple tasks finish at once, your pet hugs an overflowing wobbly stack of pixel envelopes so nothing gets buried — click any alert to switch straight to it, or dismiss with the dedicated `×` button.
-- **30 Hand-Crafted 8-Bit Companions (2,340 Frames):** Starts with **Corgi** by default and lets you switch anytime between 30 distinct species — from cats, dogs, capybaras, penguins, and dragons to a chubby shark, axolotl, octopus, T-Rex, snowy owl, red panda, hedgehog, 3-eyed space alien, unicorn, sea turtle, river otter, and bumblebee.
-- **120 Unique Idle Quirks (4 Per Pet):** Between tasks, pets naturally rotate through 4 species-specific silly antics — like **Corgi** doing butt wiggles and full sploots, **Pingu** ice-hole fishing, **Finn** cruising with only his shark fin above waves, **Boba** soaking in a steaming onsen, and **BipBoop** flashing a retro BSOD or playing live CRT Pong on its face.
+- **45 Hand-Crafted 8-Bit Companions (3,510 Frames):** Starts with **Corgi** by default and lets you switch anytime between 45 distinct species — including cats, dogs, capybaras, penguins, dragons, shark, axolotl, octopus, T-Rex, hippo, tiger, monkey, lion, elephant, koala, giraffe, piglet, cow, sheep, crocodile, blue whale, spotted fawn, raccoon, alpaca, unicorn, sea turtle, river otter, and bumblebee.
+- **180 Unique Idle Quirks (4 Per Pet):** Between tasks, pets naturally rotate through 4 species-specific silly antics — like **Corgi** doing butt wiggles and full sploots, **Pingu** ice-hole fishing, **Finn** cruising with only his shark fin above waves, **Moomoo** soaking in a river bath, **Peanut** shooting water from its trunk, **Boba** soaking in a steaming onsen, and **BipBoop** flashing a retro BSOD or playing live CRT Pong.
 - **Independent Living Care, Open-Air Play & Try-On Wardrobe:** Every single pet keeps its own Stars, Hunger, Mood, custom species food, frameless animated Play Habitat & corner landmark, and wearable accessories — with safe **Try On → Buy** previewing so you never spend stars by accident.
 - **Thoughtful Everyday Polish:** Smooth 120Hz native dragging anywhere on screen, custom Option C Corgi App/Dock/Menu Bar icons, automatic hide during calls or screen sharing, configurable sleep & wake schedules, optional 8-bit chiptune SFX, and built-in one-click app updates.
 
 ---
 
-## 30 Built-In Companions
+## 45 Built-In Companions
 
-![PikoPet 30 Companions](PikoPet-30-Companions.png)
+![PikoPet 45 Companions](PikoPet-30-Companions.png)
 
 | # | Pet | Species | Signature Food | Example Idle Quirks |
 | :-: | :--- | :--- | :--- | :--- |
@@ -64,10 +64,25 @@ A lightweight native 8-bit desktop companion for macOS that quietly watches back
 | 28 | **Toto** | Baby Sea Turtle | Seaweed Roll | Shell Retract Peek · Flipper Swim · Shell Spin · Tiny Crab Friend |
 | 29 | **Nori** | River Otter | Pearl Clam | Favorite Rock Juggle · Cozy Paw Hold · Cheek Squish · Clam Drum |
 | 30 | **Buzzy** | Chubby Bumblebee | Golden Honey | Figure-8 Waggle Dance · Pollen Shake · Turbo Buzz · Daisy Perch |
+| 31 | **Moomoo** | Chubby Hippo | Watermelon | River Mud Bath · Giant Hippo Yawn · Ear Wiggle Fan · Marshmallow Squish |
+| 32 | **Tora** | Baby Tiger | Juicy Steak | Tiny Fierce Roar · Pounce Butt Wiggle · Striped Tail Swish · Box Ambush |
+| 33 | **Kiki** | Cheeky Monkey | Ripe Banana | Banana Juggle · See-No-Evil Peek · Head Scratch Think · Curly Tail Bounce |
+| 34 | **Leo** | Sunny Lion | Savanna Roast | Fluffy Mane Shake · King Crown Nap · Mini King Roar · Sunbeam Stretch |
+| 35 | **Peanut** | Baby Elephant | Roasted Peanuts | Trunk Water Fountain · Ear Flap Hover · Trunk Trumpet · Peanut Balance |
+| 36 | **Koko** | Sleepy Koala | Eucalyptus Leaf | Tree Branch Hug · Big Sleepy Yawn · Fuzzy Ear Twitch · Zen Leaf Chew |
+| 37 | **Gigi** | Mini Giraffe | Acacia Leaves | Periscope Neck Stretch · Purple Tongue Blep · Leaf Hat · Bouncy Trot |
+| 38 | **Pochi** | Chubby Piglet | Sweet Apple | Mud Puddle Splash · Piggy Bank Coin · Snout Oink · Curly Tail Boing |
+| 39 | **Milky** | Spotted Cow | Fresh Clover | Cowbell Ring Shake · Milk Bottle Sip · Lazy Chew · Cheerful Moo |
+| 40 | **Fluff** | Cloud Sheep | Meadow Clover | Wool Cloud Puff · Fence Hop · Cotton Ball Roll · Happy Baa Bounce |
+| 41 | **Snap** | Happy Crocodile | River Prawn | Swamp Log Stealth · Plover Bird Buddy · Tail Splash · Happy Jaw Snap |
+| 42 | **Moby** | Blue Whale | Krill Treat | Sparkling Water Spout · Ocean Wave Breach · Whale Song · Belly Float |
+| 43 | **Fawn** | Spotted Fawn | Forest Berries | Antler Flower Bloom · Butterfly Nose Land · Pronk Hop · Ear Perk |
+| 44 | **Bandit** | Masked Raccoon | Snack Onigiri | Cotton Candy Wash · Trash Bin Peek · Sneaky Paw Rub · Ringed Tail Wave |
+| 45 | **Coco** | Fluffy Alpaca | Andes Clover | Dramatic Hair Flip · Rainbow Poncho · Silly Water Ptooey · Neck Groove |
 
 ---
 
-## 120 Idle Quirks
+## 180 Idle Quirks
 
 ![PikoPet Quirks Showcase](PikoPet-Quirks.png)
 
@@ -98,8 +113,8 @@ open "pikopet://done?title=Agent+needs+approval&app=Terminal&priority=urgent"
 ## Changelog
 
 ### v1.0.0 — Initial macOS Release
-- **30 Hand-Crafted 8-Bit Companions:** Full 13-action × 6-frame sprite sheets (2,340 frames total), including **Corgi** as default plus **Finn** (Shark), **Axol**, **Tako**, **Rexy**, **Hammy**, **Hoot**, **Kuma**, **Reddie**, **Pip**, **Zippy**, **Mushy**, **Uni**, **Toto**, **Nori**, and **Buzzy**.
-- **120 Unique Idle Quirks:** 4 distinct, automatically rotating silly antics per pet.
+- **45 Hand-Crafted 8-Bit Companions:** Full 13-action × 6-frame sprite sheets (3,510 frames total), with **Corgi** as default plus 44 diverse animals including **Finn** (Shark), **Moomoo** (Hippo), **Tora** (Tiger), **Kiki** (Monkey), **Leo** (Lion), **Peanut** (Elephant), **Koko** (Koala), **Gigi** (Giraffe), **Pochi** (Piglet), **Milky** (Cow), **Fluff** (Sheep), **Snap** (Crocodile), **Moby** (Blue Whale), **Fawn** (Deer), **Bandit** (Raccoon), **Coco** (Alpaca), and more.
+- **180 Unique Idle Quirks:** 4 distinct, automatically rotating silly antics per pet.
 - **Pixel RPG Speech Bubbles & Multi-Task Stack:** Crisp 8-bit speech bubbles, isolated dismiss `×` buttons, and animated envelope stacks hugged by your pet when multiple tasks complete together.
 - **Universal macOS Watchers & Auto-Hide:** Native CPU completion watcher, `~/Downloads` watcher, Dock badge & Watch Window monitor, battery/late-night awareness, and CoreAudio mic + screen-sharing meeting auto-hide.
 - **Independent Living Companion & Try-On Wardrobe:** Separate Stars, Hunger, Mood, frameless animated Play Habitats, and safe Try-On → Buy accessories for all 30 pets.
