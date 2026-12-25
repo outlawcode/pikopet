@@ -2,8 +2,8 @@
   "version": "1.0.0",
   "build": 1,
   "releaseDate": "2026-12-25",
-  "notes": "Initial macOS release with 45 pixel companions, 14 species-tailored Play Mode games with habitat-aware pixel particle FX, 180 unique idle quirks, playful 8-bit action buttons, draggable Play Mode, frameless pixel DMG installer, and built-in automatic updates.",
+  "notes": "Initial macOS release with 45 pixel companions, Smart Companion context awareness (music, movie popcorn, coding/design props, cursor curiosity, daily greetings, and Window Perch), per-pet custom renaming, 14 species-tailored Play Mode games with exact collision physics, 180 unique idle quirks, cloud-themed pixel DMG installer, and built-in automatic updates.",
   "downloadURL": "https://github.com/outlawcode/pikopet/releases/download/v1.0.0/PikoPet-1.0.0.zip",
   "releasePageURL": "https://github.com/outlawcode/pikopet/releases/tag/v1.0.0",
-  "sha256": "315399544df1d4eadd70a3ad1300670eeade5294e5027332d846c0594b5d52a5"
+  "sha256": "dd2c4d9f9651274bc4abf0d8456868054659a9fea4ea186eb0d3b3fb7072ce85"
 }
