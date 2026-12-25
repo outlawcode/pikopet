@@ -11,7 +11,7 @@ A lightweight native 8-bit desktop companion for macOS that quietly watches back
 ![Platform](https://img.shields.io/badge/macOS-14%2B-595C63?style=flat-square&logo=apple&logoColor=white)
 ![Companions](https://img.shields.io/badge/Companions-45%20Pixel%20Pets-4BB556?style=flat-square)
 
-**[Download PikoPet v1.0.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg)** · **[Direct Archive (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.zip)** — Native Swift & SwiftUI for macOS 14+
+**[Download PikoPet v1.0.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg)** · **[Direct Archive (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.zip)** — Native macOS 14+ app
 
 ![PikoPet Preview](PikoPet-Preview.png)
 
