@@ -184,11 +184,6 @@
       alt: "PikoPet 180 silly idle quirks showcase",
       caption: "Every single pet rotates through 4 unique species-specific idle antics between tasks.",
     },
-    dmg: {
-      src: "assets/shots/shot_dmg.png",
-      alt: "PikoPet cloud-themed macOS DMG installer",
-      caption: "Clean, cloud-themed macOS disk image installer—drag PikoPet into Applications and you're done.",
-    },
   };
 
   function initScreenshots() {
@@ -348,9 +343,113 @@
     });
   }
 
+  // 6. Live Animated Meadow Footer Pets (Corgi patrolling + butt wiggle, Pingu ice fishing, Finn bouncing!)
+  function initMeadowPets() {
+    const canvases = Array.from(document.querySelectorAll(".meadow-pet-canvas"));
+    if (!canvases.length) return;
+
+    const actors = canvases.map((el) => {
+      const petID = el.dataset.pet || "corgi";
+      const behavior = el.dataset.behavior || "chill";
+      const sheet = new Image();
+      sheet.src = `assets/sprites/${petID}.png`;
+
+      const actor = {
+        el,
+        ctx: el.getContext("2d"),
+        sheet,
+        behavior,
+        row: behavior === "fishing" ? 9 : 0,
+        fps: behavior === "fishing" ? 4.8 : 5.2,
+        frame: Math.floor(Math.random() * 6),
+        lastFrameTs: 0,
+        lastTickTs: 0,
+        offsetX: 0,
+        dir: 1,
+        facingLeft: false,
+        phase: behavior === "patrol" ? "walk" : "loop",
+        phaseUntil: performance.now() + 2600,
+        jumpUntil: 0,
+      };
+
+      el.addEventListener("click", () => {
+        actor.jumpUntil = performance.now() + 1100;
+        actor.frame = 0;
+      });
+      return actor;
+    });
+
+    function tickMeadow(ts) {
+      for (const a of actors) {
+        const dt = a.lastTickTs ? Math.min(0.05, (ts - a.lastTickTs) / 1000) : 0.016;
+        a.lastTickTs = ts;
+
+        if (ts < a.jumpUntil) {
+          a.row = 4; // alertJump happy hop on click!
+          a.fps = 10;
+        } else if (a.behavior === "patrol") {
+          if (ts >= a.phaseUntil) {
+            if (a.phase === "walk") {
+              a.phase = "quirk";
+              a.phaseUntil = ts + 2800;
+              a.facingLeft = false;
+            } else {
+              a.phase = "walk";
+              a.dir = a.offsetX > 36 ? -1 : a.offsetX < -8 ? 1 : -a.dir;
+              a.facingLeft = a.dir < 0;
+              a.phaseUntil = ts + 2600;
+            }
+          }
+          if (a.phase === "walk") {
+            a.row = 2; // walking side profile!
+            a.fps = 8.5;
+            a.offsetX += a.dir * 26 * dt;
+            if (a.offsetX > 72) { a.offsetX = 72; a.dir = -1; a.facingLeft = true; }
+            if (a.offsetX < -10) { a.offsetX = -10; a.dir = 1; a.facingLeft = false; }
+          } else {
+            a.row = 9; // Corgi butt wiggle quirk!
+            a.fps = 5.5;
+          }
+          a.el.style.transform = `translateX(${a.offsetX.toFixed(1)}px)`;
+        } else if (a.behavior === "fishing") {
+          a.row = 9; // Pingu ice-hole fishing!
+          a.fps = 4.6;
+        } else {
+          // Finn alternates between happy cheer & dorsal fin cruise!
+          if (ts >= a.phaseUntil) {
+            a.phase = a.phase === "quirk" ? "happy" : "quirk";
+            a.phaseUntil = ts + 3200;
+          }
+          a.row = a.phase === "quirk" ? 9 : 6;
+          a.fps = 5.8;
+        }
+
+        if (a.sheet.complete && a.sheet.naturalWidth >= 192 && a.ctx) {
+          if (ts - a.lastFrameTs >= 1000 / a.fps) {
+            a.lastFrameTs = ts;
+            a.frame = (a.frame + 1) % 6;
+          }
+          a.ctx.imageSmoothingEnabled = false;
+          a.ctx.clearRect(0, 0, 64, 64);
+          a.ctx.save();
+          if (a.facingLeft && a.row === 2) {
+            a.ctx.translate(64, 0);
+            a.ctx.scale(-1, 1);
+          }
+          a.ctx.drawImage(a.sheet, a.frame * 32, a.row * 32, 32, 32, 0, 0, 64, 64);
+          a.ctx.restore();
+        }
+      }
+      requestAnimationFrame(tickMeadow);
+    }
+
+    requestAnimationFrame(tickMeadow);
+  }
+
   loadReleaseStats();
   initHeroStage();
   initScreenshots();
   initRoster();
   initCopyButtons();
+  initMeadowPets();
 })();

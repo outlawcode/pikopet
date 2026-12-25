@@ -1142,11 +1142,16 @@ code {
   align-items: flex-end;
   padding-bottom: 0;
   margin-bottom: -6px;
+  min-height: 70px;
 }
 
-.meadow-pet {
+.meadow-pet-canvas {
   width: 64px;
   height: 64px;
+  cursor: pointer;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  will-change: transform;
 }
 
 .meadow-grass-strip {

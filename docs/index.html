@@ -279,10 +279,6 @@
             <img src="assets/props/act_quirk.png" alt="" class="px-icon" />
             180 Silly Idle Quirks
           </button>
-          <button type="button" class="shot-tab" data-shot="dmg" role="tab" aria-selected="false">
-            <img src="assets/props/nav_about.png" alt="" class="px-icon" />
-            Pixel Cloud Installer (.dmg)
-          </button>
         </div>
 
         <div class="shot-frame card">
@@ -417,12 +413,12 @@
     </section>
   </main>
 
-  <!-- Sunny Pixel Meadow Footer -->
+  <!-- Sunny Pixel Meadow Footer (Live Animated Pixel Pets!) -->
   <footer class="meadow-footer">
-    <div class="meadow-pets container" aria-hidden="true">
-      <img src="assets/pets/corgi.png" alt="" class="px-art meadow-pet" />
-      <img src="assets/pets/pingu_quirk.png" alt="" class="px-art meadow-pet" />
-      <img src="assets/pets/finn.png" alt="" class="px-art meadow-pet" />
+    <div class="meadow-pets container" id="meadow-stage" aria-label="Animated pixel companions in meadow">
+      <canvas class="px-art meadow-pet-canvas" data-pet="corgi" data-behavior="patrol" width="64" height="64" title="Click Corgi!"></canvas>
+      <canvas class="px-art meadow-pet-canvas" data-pet="pingu" data-behavior="fishing" width="64" height="64" title="Click Pingu!"></canvas>
+      <canvas class="px-art meadow-pet-canvas" data-pet="finn" data-behavior="chill" width="64" height="64" title="Click Finn!"></canvas>
     </div>
     <div class="meadow-grass-strip">
       <div class="container footer-inner">
