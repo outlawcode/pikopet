@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Sticky Top Navigation -->
@@ -259,21 +259,26 @@
       </div>
     </section>
 
-    <!-- Real App Screenshots -->
+    <!-- Animated Stageshow Walkthrough + Real App Screenshots -->
     <section class="section section-tinted" id="screenshots">
       <div class="container">
         <div class="section-head">
           <span class="section-tag">
             <img src="assets/props/ctx_camera.png" alt="" class="px-icon" />
-            Real macOS screenshots
+            Live walkthrough &amp; real screenshots
           </span>
-          <h2>See PikoPet up close.</h2>
+          <h2>See PikoPet in motion.</h2>
+          <p class="section-sub">Watch how switching pets, rolling silly quirks, and trying on hats instantly updates your live desktop buddy—or inspect real Retina screenshots.</p>
         </div>
 
         <div class="shots-tabs" role="tablist">
-          <button type="button" class="shot-tab active" data-shot="main" role="tab" aria-selected="true">
+          <button type="button" class="shot-tab active" data-shot="walkthrough" role="tab" aria-selected="true">
+            <img src="assets/props/act_run.png" alt="" class="px-icon" />
+            Interactive Walkthrough
+          </button>
+          <button type="button" class="shot-tab" data-shot="main" role="tab" aria-selected="false">
             <img src="assets/props/nav_pets.png" alt="" class="px-icon" />
-            Spotlight Pet Selector
+            Real App Screenshot
           </button>
           <button type="button" class="shot-tab" data-shot="quirks" role="tab" aria-selected="false">
             <img src="assets/props/act_quirk.png" alt="" class="px-icon" />
@@ -281,7 +286,232 @@
           </button>
         </div>
 
-        <div class="shot-frame card">
+        <!-- 1. STAGESHOW Animated Product Walkthrough (Pinned bottom-bleed macOS Window + Floating Desktop Satellite + Measured Cursor!) -->
+        <div class="stageshow-shell card" id="stageshow-panel">
+          <div class="ss-viewport" id="ss-viewport">
+            <!-- Hero macOS Window (Pinned top/left, intentional bottom bleed!) -->
+            <div class="ss-mac-window" id="ss-mac-window">
+              <div class="ss-titlebar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="dot-r"></span>
+                  <span class="dot-y"></span>
+                  <span class="dot-g"></span>
+                </div>
+                <span class="ss-titlebar-name">PikoPet</span>
+                <span class="ss-titlebar-spacer"></span>
+              </div>
+
+              <div class="ss-app-shell">
+                <!-- Authentic macOS Sidebar with real 8-bit icons -->
+                <aside class="ss-sidebar">
+                  <button type="button" class="ss-nav-item active" data-ss-target="nav-pets" id="ss-nav-pets">
+                    <img src="assets/props/nav_pets.png" alt="" class="px-icon" />
+                    <span>Pets</span>
+                  </button>
+                  <button type="button" class="ss-nav-item" data-ss-target="nav-care" id="ss-nav-care">
+                    <img src="assets/props/nav_care.png" alt="" class="px-icon" />
+                    <span>Care &amp; Wardrobe</span>
+                  </button>
+                  <div class="ss-nav-item muted">
+                    <img src="assets/props/nav_activity.png" alt="" class="px-icon" />
+                    <span>Activity</span>
+                  </div>
+                  <div class="ss-nav-item muted">
+                    <img src="assets/props/nav_settings.png" alt="" class="px-icon" />
+                    <span>Settings</span>
+                  </div>
+                  <div class="ss-sidebar-divider"></div>
+                  <div class="ss-nav-item muted">
+                    <img src="assets/props/nav_help.png" alt="" class="px-icon" />
+                    <span>Help</span>
+                  </div>
+                  <div class="ss-nav-item muted">
+                    <img src="assets/props/nav_about.png" alt="" class="px-icon" />
+                    <span>About</span>
+                  </div>
+
+                  <div class="ss-sidebar-footer">
+                    <img id="ss-sb-pet-img" src="assets/pets/corgi.png" alt="" class="px-art ss-sb-avatar" />
+                    <div class="ss-sb-meta">
+                      <strong id="ss-sb-pet-name">Corgi</strong>
+                      <span>★ <em id="ss-sb-stars">54</em> stars</span>
+                    </div>
+                  </div>
+                </aside>
+
+                <!-- Swappable Window Body (Chrome stays rock-steady while body crossfades!) -->
+                <div class="ss-body">
+                  <!-- Scene A: Spotlight Pet Selector -->
+                  <div class="ss-page active" id="ss-page-pets">
+                    <div class="ss-hero-card">
+                      <div class="ss-hero-row">
+                        <div class="ss-action-col">
+                          <div class="ss-act-btn active" id="ss-act-chill"><img src="assets/props/act_idle.png" alt="" class="px-icon" />Chill</div>
+                          <div class="ss-act-btn"><img src="assets/props/act_run.png" alt="" class="px-icon" />Zoomies</div>
+                          <div class="ss-act-btn"><img src="assets/props/act_eat.png" alt="" class="px-icon" />Nom Nom</div>
+                          <div class="ss-act-btn"><img src="assets/props/act_sleep.png" alt="" class="px-icon" />Nap Time</div>
+                          <button type="button" class="ss-act-btn" data-ss-target="btn-goof" id="ss-act-goof"><img src="assets/props/act_quirk.png" alt="" class="px-icon" /><span id="ss-goof-label">Goof</span></button>
+                        </div>
+
+                        <div class="ss-spotlight">
+                          <img id="ss-left-neighbor" src="assets/pets/shiba.png" alt="" class="px-art ss-neighbor ss-neighbor-l" />
+                          <div class="ss-center-pet-wrap">
+                            <canvas id="ss-main-canvas" width="116" height="116" class="px-art"></canvas>
+                            <img id="ss-main-acc" src="assets/props/acc_beanie.png" alt="" class="px-art ss-acc-overlay hidden" />
+                            <div class="ss-pet-shadow"></div>
+                          </div>
+                          <img id="ss-right-neighbor" src="assets/pets/finn.png" alt="" class="px-art ss-neighbor ss-neighbor-r" />
+                          <button type="button" class="ss-arrow-btn ss-arrow-r" data-ss-target="btn-next" id="ss-btn-next" aria-label="Next pet">›</button>
+                        </div>
+
+                        <div class="ss-action-col">
+                          <div class="ss-act-btn"><img src="assets/props/act_watch.png" alt="" class="px-icon" />Peeking</div>
+                          <div class="ss-act-btn"><img src="assets/props/act_alert.png" alt="" class="px-icon" />Ding!</div>
+                          <div class="ss-act-btn"><img src="assets/props/act_urgent.png" alt="" class="px-icon" />SOS!</div>
+                          <div class="ss-act-btn"><img src="assets/props/act_happy.png" alt="" class="px-icon" />Yay!</div>
+                          <div class="ss-act-btn"><img src="assets/props/act_dangle.png" alt="" class="px-icon" />Pick Up</div>
+                        </div>
+                      </div>
+
+                      <div class="ss-pet-caption">
+                        <div class="ss-pet-title-line">
+                          <strong id="ss-pet-name">Corgi</strong>
+                          <img src="assets/props/act_rename.png" alt="" class="px-icon" />
+                          <span class="ss-dot">·</span>
+                          <span id="ss-pet-species">Pembroke Corgi</span>
+                          <span class="ss-idx-pill" id="ss-pet-idx">4 / 45</span>
+                        </div>
+                        <div class="ss-pet-desc" id="ss-pet-desc">Big-eared loaf dog with an unstoppable bouncy waddle.</div>
+                        <div class="ss-quirk-keys hidden" id="ss-quirk-keys">
+                          <span class="ss-qkey active">#1</span>
+                          <span class="ss-qkey">#2</span>
+                          <span class="ss-qkey">#3</span>
+                          <span class="ss-qkey">#4</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Bottom Magnifying Strip (bleeds naturally past bottom edge!) -->
+                    <div class="ss-strip-row">
+                      <div class="ss-strip-tile"><img src="assets/pets/shiba.png" alt="" class="px-art" /><span>Shiba</span></div>
+                      <div class="ss-strip-tile" id="ss-strip-corgi"><img src="assets/pets/corgi.png" alt="" class="px-art" /><span>Corgi</span></div>
+                      <div class="ss-strip-tile" id="ss-strip-finn"><img src="assets/pets/finn.png" alt="" class="px-art" /><span>Finn</span></div>
+                      <div class="ss-strip-tile"><img src="assets/pets/kero.png" alt="" class="px-art" /><span>Kero</span></div>
+                      <div class="ss-strip-tile"><img src="assets/pets/pingu.png" alt="" class="px-art" /><span>Pingu</span></div>
+                    </div>
+                  </div>
+
+                  <!-- Scene B: Care & Wardrobe Live Fitting Mirror -->
+                  <div class="ss-page" id="ss-page-care">
+                    <div class="ss-care-top">
+                      <!-- Live Mirror -->
+                      <div class="ss-mirror-col">
+                        <div class="ss-mirror-box" id="ss-mirror-box">
+                          <span class="ss-mirror-badge hidden" id="ss-mirror-badge">Trying: Knit Beanie</span>
+                          <div class="ss-mirror-pet-wrap">
+                            <canvas id="ss-mirror-canvas" width="92" height="92" class="px-art"></canvas>
+                            <img id="ss-mirror-acc" src="assets/props/acc_beanie.png" alt="" class="px-art ss-mirror-acc hidden" />
+                          </div>
+                          <span class="ss-mirror-status" id="ss-mirror-status">Happy &amp; full</span>
+                        </div>
+                        <div class="ss-buy-row hidden" id="ss-buy-row">
+                          <span class="ss-cancel-chip">Cancel</span>
+                          <button type="button" class="ss-buy-btn" data-ss-target="btn-buy" id="ss-btn-buy">Buy ★ 25</button>
+                        </div>
+                      </div>
+
+                      <!-- Right: Smart Insight + Meters + Unified Care/Play -->
+                      <div class="ss-care-right">
+                        <div class="ss-care-head">
+                          <div>
+                            <strong id="ss-care-name">Finn</strong>
+                            <span>Friendly Shark</span>
+                          </div>
+                          <span class="ss-star-bank">★ <strong id="ss-care-stars">54</strong></span>
+                        </div>
+                        <div class="ss-insight-bar">Finn is well-fed and in great spirits.</div>
+                        <div class="ss-meters">
+                          <div class="ss-meter"><div class="ss-meter-lbl"><span>Hunger</span><span>96%</span></div><div class="ss-bar"><i style="width:96%;background:#4bb556"></i></div></div>
+                          <div class="ss-meter"><div class="ss-meter-lbl"><span>Mood</span><span>98%</span></div><div class="ss-bar"><i style="width:98%;background:#3886f4"></i></div></div>
+                        </div>
+                        <div class="ss-care-actions">
+                          <div class="ss-care-tile"><img src="assets/props/food_mochi.png" alt="" class="px-icon" /><span>Feed Fish</span></div>
+                          <div class="ss-care-tile"><img src="assets/props/toy_splash.png" alt="" class="px-icon" /><span>Ocean Splash</span></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Wardrobe Grid (bottom bleeds naturally!) -->
+                    <div class="ss-wardrobe-grid">
+                      <div class="ss-w-tile active" id="ss-w-none">
+                        <img src="assets/pets/finn.png" alt="" class="px-art" />
+                        <strong>None</strong>
+                        <span id="ss-w-none-status">Wearing</span>
+                      </div>
+                      <div class="ss-w-tile">
+                        <div class="ss-w-stack"><img src="assets/pets/finn.png" alt="" class="px-art" /><img src="assets/props/acc_flower.png" alt="" class="px-art ss-w-hat" /></div>
+                        <strong>Daisy Clip</strong>
+                        <span class="cost">★ 15</span>
+                      </div>
+                      <button type="button" class="ss-w-tile" data-ss-target="tile-beanie" id="ss-w-beanie">
+                        <div class="ss-w-stack"><img src="assets/pets/finn.png" alt="" class="px-art" /><img src="assets/props/acc_beanie.png" alt="" class="px-art ss-w-hat" /></div>
+                        <strong>Knit Beanie</strong>
+                        <span class="cost" id="ss-w-beanie-status">★ 25</span>
+                      </button>
+                      <div class="ss-w-tile">
+                        <div class="ss-w-stack"><img src="assets/pets/finn.png" alt="" class="px-art" /><img src="assets/props/acc_sunglasses.png" alt="" class="px-art ss-w-hat" /></div>
+                        <strong>Shades</strong>
+                        <span class="cost">★ 35</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Satellite: Live Desktop Corner Buddy straddling the right edge of the window! -->
+            <div class="ss-satellite" id="ss-satellite">
+              <div class="ss-sat-label">
+                <span class="ss-sat-dot"></span>
+                <span>Live on Desktop</span>
+              </div>
+              <div class="ss-sat-stage">
+                <span class="ss-sat-heart hidden" id="ss-sat-heart">♥</span>
+                <div class="ss-sat-pet-wrap">
+                  <canvas id="ss-sat-canvas" width="96" height="96" class="px-art"></canvas>
+                  <img id="ss-sat-acc" src="assets/props/acc_beanie.png" alt="" class="px-art ss-sat-acc hidden" />
+                </div>
+                <div class="ss-sat-shadow"></div>
+              </div>
+              <div class="ss-sat-foot" id="ss-sat-foot">Corgi · Chill</div>
+            </div>
+
+            <!-- Measured macOS Arrow Cursor (travels cleanly on Stageshow curve!) -->
+            <div class="ss-cursor" id="ss-cursor" aria-hidden="true">
+              <svg width="22" height="24" viewBox="0 0 22 24" fill="none">
+                <path d="M3 2L3 19.5L7.6 15.2L11.1 22L14 20.5L10.5 13.8L16.8 13.8L3 2Z" fill="#1C1826" stroke="#FFFDF8" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <span class="ss-click-ring" id="ss-click-ring"></span>
+            </div>
+          </div>
+
+          <!-- Stageshow Playback & Beat Progress Bar -->
+          <div class="ss-controls-bar">
+            <div class="ss-beats" id="ss-beats">
+              <span class="ss-beat-pill active" data-beat="0">1. Slide to Finn</span>
+              <span class="ss-beat-pill" data-beat="1">2. Roll Silly Quirk</span>
+              <span class="ss-beat-pill" data-beat="2">3. Open Mirror Studio</span>
+              <span class="ss-beat-pill" data-beat="3">4. Try On &amp; Buy Hat</span>
+            </div>
+            <div class="ss-play-actions">
+              <button type="button" class="btn btn-cream btn-xs" id="ss-toggle-play">Pause</button>
+              <button type="button" class="btn btn-cream btn-xs" id="ss-replay">Replay</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Real Static macOS Screenshots (with Lightbox!) -->
+        <div class="shot-frame card hidden" id="static-shot-panel">
           <img id="active-shot-img" src="assets/shots/shot_main.png" alt="PikoPet Spotlight Pet Selector window on macOS" class="shot-img" />
           <div class="shot-caption-bar">
             <span id="active-shot-caption">Spotlight Carousel with 45 companions, 10 custom 8-bit action controls, and instant custom renaming.</span>
@@ -442,6 +672,6 @@
     <img id="lightbox-img" src="" alt="" />
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

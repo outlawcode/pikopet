@@ -172,7 +172,7 @@
     requestAnimationFrame(renderPetLoop);
   }
 
-  // 3. Real Screenshots Tabs + Lightbox
+  // 3. Real Screenshots Tabs + Stageshow Animated Walkthrough Toggle + Lightbox
   const SHOTS = {
     main: {
       src: "assets/shots/shot_main.png",
@@ -187,6 +187,8 @@
   };
 
   function initScreenshots() {
+    const stageshowPanel = document.getElementById("stageshow-panel");
+    const staticPanel = document.getElementById("static-shot-panel");
     const imgEl = document.getElementById("active-shot-img");
     const capEl = document.getElementById("active-shot-caption");
     const zoomBtn = document.getElementById("zoom-shot-btn");
@@ -208,13 +210,22 @@
     document.querySelectorAll(".shot-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         const key = tab.dataset.shot;
-        const data = SHOTS[key];
-        if (!data) return;
         document.querySelectorAll(".shot-tab").forEach((t) => {
           const active = t === tab;
           t.classList.toggle("active", active);
           t.setAttribute("aria-selected", String(active));
         });
+
+        if (key === "walkthrough") {
+          if (stageshowPanel) stageshowPanel.classList.remove("hidden");
+          if (staticPanel) staticPanel.classList.add("hidden");
+          return;
+        }
+
+        const data = SHOTS[key];
+        if (!data) return;
+        if (stageshowPanel) stageshowPanel.classList.add("hidden");
+        if (staticPanel) staticPanel.classList.remove("hidden");
         if (imgEl) {
           imgEl.src = data.src;
           imgEl.alt = data.alt;
@@ -234,6 +245,361 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
     });
+  }
+
+  // 3.5 STAGESHOW 5-Beat Choreographed Cursor Walkthrough (Measured Targets, Zero Hardcoded Coords!)
+  function initStageshowDemo() {
+    const viewport = document.getElementById("ss-viewport");
+    if (!viewport) return;
+
+    const sheets = { corgi: new Image(), finn: new Image() };
+    sheets.corgi.src = "assets/sprites/corgi.png";
+    sheets.finn.src = "assets/sprites/finn.png";
+
+    const mainCanvas = document.getElementById("ss-main-canvas");
+    const mirrorCanvas = document.getElementById("ss-mirror-canvas");
+    const satCanvas = document.getElementById("ss-sat-canvas");
+    const mainCtx = mainCanvas ? mainCanvas.getContext("2d") : null;
+    const mirrorCtx = mirrorCanvas ? mirrorCanvas.getContext("2d") : null;
+    const satCtx = satCanvas ? satCanvas.getContext("2d") : null;
+
+    const cursorEl = document.getElementById("ss-cursor");
+    const ringEl = document.getElementById("ss-click-ring");
+    const toggleBtn = document.getElementById("ss-toggle-play");
+    const replayBtn = document.getElementById("ss-replay");
+
+    const state = {
+      pet: "corgi",
+      page: "pets",
+      row: 0,
+      tryingBeanie: false,
+      wearingBeanie: false,
+      stars: 54,
+      beat: 0,
+      playing: true,
+      runToken: 0,
+    };
+
+    // Real 6-frame sprite loop for Spotlight, Mirror & Desktop Satellite!
+    let ssFrame = 0;
+    let ssLastTs = 0;
+    function renderStageshowSprites(ts) {
+      const fps = state.row === 9 ? 5.2 : state.row === 6 ? 8.2 : 4.5;
+      if (ts - ssLastTs >= 1000 / fps) {
+        ssLastTs = ts;
+        ssFrame = (ssFrame + 1) % 6;
+      }
+      const img = sheets[state.pet];
+      if (img && img.complete && img.naturalWidth >= 192) {
+        const sx = ssFrame * 32;
+        const sy = state.row * 32;
+        if (mainCtx) {
+          mainCtx.imageSmoothingEnabled = false;
+          mainCtx.clearRect(0, 0, 116, 116);
+          mainCtx.drawImage(img, sx, sy, 32, 32, 0, 0, 116, 116);
+        }
+        if (mirrorCtx) {
+          const mirrorRow = state.tryingBeanie || state.wearingBeanie ? 6 : 0;
+          mirrorCtx.imageSmoothingEnabled = false;
+          mirrorCtx.clearRect(0, 0, 92, 92);
+          mirrorCtx.drawImage(img, sx, mirrorRow * 32, 32, 32, 0, 0, 92, 92);
+        }
+        if (satCtx) {
+          const satRow = state.wearingBeanie ? 6 : state.row;
+          satCtx.imageSmoothingEnabled = false;
+          satCtx.clearRect(0, 0, 96, 96);
+          satCtx.drawImage(img, sx, satRow * 32, 32, 32, 0, 0, 96, 96);
+        }
+      }
+      requestAnimationFrame(renderStageshowSprites);
+    }
+
+    function syncUI() {
+      const isFinn = state.pet === "finn";
+      const petName = isFinn ? "Finn" : "Corgi";
+      const species = isFinn ? "Friendly Shark" : "Pembroke Corgi";
+
+      // Sidebar nav highlight & page crossfade (chrome stays steady!)
+      document.getElementById("ss-nav-pets")?.classList.toggle("active", state.page === "pets");
+      document.getElementById("ss-nav-care")?.classList.toggle("active", state.page === "care");
+      document.getElementById("ss-page-pets")?.classList.toggle("active", state.page === "pets");
+      document.getElementById("ss-page-care")?.classList.toggle("active", state.page === "care");
+
+      // Sidebar summary footer
+      const sbImg = document.getElementById("ss-sb-pet-img");
+      if (sbImg) sbImg.src = `assets/pets/${state.pet}.png`;
+      const sbName = document.getElementById("ss-sb-pet-name");
+      if (sbName) sbName.textContent = petName;
+      const sbStars = document.getElementById("ss-sb-stars");
+      if (sbStars) sbStars.textContent = String(state.stars);
+
+      // Spotlight pet details & neighbors
+      const lN = document.getElementById("ss-left-neighbor");
+      const rN = document.getElementById("ss-right-neighbor");
+      if (lN) lN.src = isFinn ? "assets/pets/corgi.png" : "assets/pets/shiba.png";
+      if (rN) rN.src = isFinn ? "assets/pets/kero.png" : "assets/pets/finn.png";
+
+      const pName = document.getElementById("ss-pet-name");
+      const pSp = document.getElementById("ss-pet-species");
+      const pIdx = document.getElementById("ss-pet-idx");
+      const pDesc = document.getElementById("ss-pet-desc");
+      if (pName) pName.textContent = petName;
+      if (pSp) pSp.textContent = species;
+      if (pIdx) pIdx.textContent = isFinn ? "16 / 45" : "4 / 45";
+      if (pDesc) {
+        if (state.row === 9 && isFinn) {
+          pDesc.textContent = "Dorsal Fin Cruise — sinks under blue pixel waves leaving only its shark fin gliding.";
+        } else {
+          pDesc.textContent = isFinn
+            ? "Cheery blue shark who zooms through ocean waves with a big grin."
+            : "Big-eared loaf dog with an unstoppable bouncy waddle.";
+        }
+      }
+
+      // Action buttons & quirk keycaps
+      const isQuirk = state.row === 9;
+      document.getElementById("ss-act-chill")?.classList.toggle("active", !isQuirk);
+      document.getElementById("ss-act-goof")?.classList.toggle("active", isQuirk);
+      const goofLbl = document.getElementById("ss-goof-label");
+      if (goofLbl) goofLbl.textContent = isQuirk ? "Goof 1/4" : "Goof";
+      document.getElementById("ss-quirk-keys")?.classList.toggle("hidden", !isQuirk);
+
+      // Bottom magnifying strip
+      document.getElementById("ss-strip-corgi")?.classList.toggle("active", !isFinn);
+      document.getElementById("ss-strip-finn")?.classList.toggle("active", isFinn);
+
+      // Accessories on Spotlight, Mirror & Desktop Satellite
+      document.getElementById("ss-main-acc")?.classList.toggle("hidden", !state.wearingBeanie);
+      document.getElementById("ss-mirror-acc")?.classList.toggle("hidden", !(state.tryingBeanie || state.wearingBeanie));
+      document.getElementById("ss-sat-acc")?.classList.toggle("hidden", !state.wearingBeanie);
+      document.getElementById("ss-sat-heart")?.classList.toggle("hidden", !state.wearingBeanie);
+
+      // Care & Wardrobe Mirror state
+      const careStars = document.getElementById("ss-care-stars");
+      if (careStars) careStars.textContent = String(state.stars);
+      document.getElementById("ss-mirror-box")?.classList.toggle("trying", state.tryingBeanie);
+      document.getElementById("ss-mirror-badge")?.classList.toggle("hidden", !state.tryingBeanie);
+      document.getElementById("ss-mirror-status")?.classList.toggle("hidden", state.tryingBeanie);
+      document.getElementById("ss-buy-row")?.classList.toggle("hidden", !state.tryingBeanie);
+
+      document.getElementById("ss-w-none")?.classList.toggle("active", !state.wearingBeanie && !state.tryingBeanie);
+      const noneSt = document.getElementById("ss-w-none-status");
+      if (noneSt) noneSt.textContent = state.wearingBeanie ? "Owned" : "Wearing";
+
+      const beanieTile = document.getElementById("ss-w-beanie");
+      const beanieSt = document.getElementById("ss-w-beanie-status");
+      if (beanieTile) {
+        beanieTile.classList.toggle("trying", state.tryingBeanie);
+        beanieTile.classList.toggle("active", state.wearingBeanie);
+      }
+      if (beanieSt) {
+        beanieSt.classList.toggle("cost", !state.tryingBeanie && !state.wearingBeanie);
+        beanieSt.textContent = state.tryingBeanie ? "Trying On" : state.wearingBeanie ? "Wearing" : "★ 25";
+      }
+
+      // Desktop Satellite caption
+      const satFoot = document.getElementById("ss-sat-foot");
+      if (satFoot) {
+        const moodWord = state.wearingBeanie ? "Wearing Beanie!" : state.row === 9 ? "Dorsal Fin Cruise" : "Chill";
+        satFoot.textContent = `${petName} · ${moodWord}`;
+      }
+
+      // Beat progress pills
+      document.querySelectorAll(".ss-beat-pill").forEach((pill) => {
+        pill.classList.toggle("active", Number(pill.dataset.beat) === state.beat);
+      });
+    }
+
+    function moveCursorTo(targetName, fx = 0.78, fy = 0.62) {
+      const target = viewport.querySelector(`[data-ss-target="${targetName}"]`);
+      if (!target || !cursorEl) return;
+      const vr = viewport.getBoundingClientRect();
+      const tr = target.getBoundingClientRect();
+      if (vr.width === 0 || tr.width === 0) return;
+      const x = tr.left - vr.left + tr.width * fx;
+      const y = tr.top - vr.top + tr.height * fy;
+      cursorEl.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    }
+
+    function sleep(ms, token) {
+      return new Promise((resolve) => {
+        setTimeout(() => resolve(state.playing && state.runToken === token), ms);
+      });
+    }
+
+    async function clickPulse(targetEl, token) {
+      if (!cursorEl) return false;
+      cursorEl.classList.add("pressing");
+      if (targetEl) targetEl.classList.add("pressed");
+      if (ringEl) {
+        ringEl.classList.remove("burst");
+        void ringEl.offsetWidth;
+        ringEl.classList.add("burst");
+      }
+      const ok = await sleep(150, token);
+      cursorEl.classList.remove("pressing");
+      if (targetEl) targetEl.classList.remove("pressed");
+      return ok;
+    }
+
+    function animateStarCount(from, to) {
+      let cur = from;
+      const step = () => {
+        if (cur <= to) {
+          state.stars = to;
+          syncUI();
+          return;
+        }
+        cur = Math.max(to, cur - 3);
+        state.stars = cur;
+        syncUI();
+        setTimeout(step, 26);
+      };
+      step();
+    }
+
+    function resetToOpening() {
+      state.pet = "corgi";
+      state.page = "pets";
+      state.row = 0;
+      state.tryingBeanie = false;
+      state.wearingBeanie = false;
+      state.stars = 54;
+      state.beat = 0;
+      syncUI();
+    }
+
+    async function runLoop(startBeat = 0) {
+      const token = ++state.runToken;
+
+      while (state.playing && state.runToken === token) {
+        // Opening calm poster frame
+        if (startBeat === 0) {
+          resetToOpening();
+          if (!(await sleep(850, token))) return;
+
+          // BEAT 1: Slide Spotlight from Corgi -> Finn
+          moveCursorTo("btn-next", 0.58, 0.58);
+          if (!(await sleep(740, token))) return;
+          if (!(await clickPulse(document.getElementById("ss-btn-next"), token))) return;
+          const wrap = document.querySelector(".ss-center-pet-wrap");
+          if (wrap) wrap.classList.add("switching");
+          if (!(await sleep(160, token))) return;
+          state.pet = "finn";
+          syncUI();
+          if (wrap) wrap.classList.remove("switching");
+          if (!(await sleep(1350, token))) return;
+        }
+
+        // BEAT 2: Trigger Finn's Silly Quirk ("Goof")
+        if (startBeat <= 1) {
+          if (startBeat === 1) {
+            resetToOpening();
+            state.pet = "finn";
+            syncUI();
+            if (!(await sleep(300, token))) return;
+          }
+          state.beat = 1;
+          syncUI();
+          moveCursorTo("btn-goof", 0.80, 0.62);
+          if (!(await sleep(740, token))) return;
+          if (!(await clickPulse(document.getElementById("ss-act-goof"), token))) return;
+          state.row = 9;
+          syncUI();
+          if (!(await sleep(2350, token))) return;
+        }
+
+        // BEAT 3: Open Care & Wardrobe Live Mirror
+        if (startBeat <= 2) {
+          if (startBeat === 2) {
+            resetToOpening();
+            state.pet = "finn";
+            state.row = 9;
+            syncUI();
+            if (!(await sleep(250, token))) return;
+          }
+          state.beat = 2;
+          syncUI();
+          moveCursorTo("nav-care", 0.82, 0.60);
+          if (!(await sleep(740, token))) return;
+          if (!(await clickPulse(document.getElementById("ss-nav-care"), token))) return;
+          state.page = "care";
+          state.row = 0;
+          syncUI();
+          if (!(await sleep(1250, token))) return;
+        }
+
+        // BEAT 4: Try On Knit Beanie -> Buy -> Desktop Satellite immediately wears it!
+        if (startBeat <= 3) {
+          if (startBeat === 3) {
+            resetToOpening();
+            state.pet = "finn";
+            state.page = "care";
+            syncUI();
+            if (!(await sleep(250, token))) return;
+          }
+          state.beat = 3;
+          syncUI();
+          moveCursorTo("tile-beanie", 0.72, 0.64);
+          if (!(await sleep(740, token))) return;
+          if (!(await clickPulse(document.getElementById("ss-w-beanie"), token))) return;
+          state.tryingBeanie = true;
+          syncUI();
+          if (!(await sleep(1300, token))) return;
+
+          moveCursorTo("btn-buy", 0.72, 0.62);
+          if (!(await sleep(700, token))) return;
+          if (!(await clickPulse(document.getElementById("ss-btn-buy"), token))) return;
+          state.tryingBeanie = false;
+          state.wearingBeanie = true;
+          animateStarCount(54, 29);
+          syncUI();
+
+          // Payoff hold (2.4s so viewer enjoys beanie-wearing Finn on Mirror + Desktop Satellite!)
+          if (!(await sleep(2400, token))) return;
+        }
+
+        // Caused clean reset: click Pets in sidebar to loop cleanly!
+        moveCursorTo("nav-pets", 0.78, 0.60);
+        if (!(await sleep(680, token))) return;
+        if (!(await clickPulse(document.getElementById("ss-nav-pets"), token))) return;
+        startBeat = 0;
+      }
+    }
+
+    // Beat pill manual jump controls
+    document.querySelectorAll(".ss-beat-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const beatIdx = Number(pill.dataset.beat) || 0;
+        state.playing = true;
+        if (toggleBtn) toggleBtn.textContent = "Pause";
+        runLoop(beatIdx);
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        state.playing = !state.playing;
+        toggleBtn.textContent = state.playing ? "Pause" : "Play";
+        if (state.playing) {
+          runLoop(state.beat);
+        } else {
+          state.runToken++;
+        }
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        state.playing = true;
+        if (toggleBtn) toggleBtn.textContent = "Pause";
+        runLoop(0);
+      });
+    }
+
+    resetToOpening();
+    requestAnimationFrame(renderStageshowSprites);
+    runLoop(0);
   }
 
   // 4. Interactive 45-Pet Roster
@@ -449,6 +815,7 @@
   loadReleaseStats();
   initHeroStage();
   initScreenshots();
+  initStageshowDemo();
   initRoster();
   initCopyButtons();
   initMeadowPets();
