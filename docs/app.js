@@ -49,6 +49,8 @@
       const label = totalDownloads === 1 ? "1 download" : `${formatted} downloads`;
       if (dlText) dlText.textContent = label;
       if (installCount) installCount.textContent = `${tag} · ${label}`;
+
+      renderLiveChangelog(releases);
     } catch {
       if (dlText) {
         dlText.innerHTML = `<img src="https://img.shields.io/github/downloads/${REPO}/total?style=flat-square&color=E88B38&label=Downloads" alt="Total downloads" style="height:18px;border-radius:3px;" />`;
@@ -61,6 +63,54 @@
       const zipEl = document.getElementById("hero-zip-btn");
       if (zipEl && !zipEl.href) zipEl.href = FALLBACK_ZIP;
     }
+  }
+
+  function escapeHTML(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderLiveChangelog(releases) {
+    const container = document.getElementById("changelog-list");
+    if (!container || !Array.isArray(releases) || releases.length <= 1) return;
+
+    const entries = releases.slice(0, 5).map((rel) => {
+      const ver = escapeHTML(rel.tag_name || "v1.0.0");
+      const dateStr = rel.published_at
+        ? new Date(rel.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+        : "";
+      const rawLines = (rel.body || "")
+        .split("\n")
+        .map((l) => l.trim())
+        .filter((l) => l.startsWith("- ") || l.startsWith("* "))
+        .slice(0, 5);
+
+      const bullets = rawLines.length
+        ? rawLines
+            .map((line) => {
+              const cleaned = escapeHTML(line.replace(/^[-*]\s+/, "")).replace(
+                /\*\*(.+?)\*\*/g,
+                "<strong>$1</strong>"
+              );
+              return `<li>${cleaned}</li>`;
+            })
+            .join("")
+        : `<li>${escapeHTML(rel.name || "Release update")}</li>`;
+
+      return `
+        <article class="changelog-entry">
+          <div class="changelog-meta">
+            <span class="changelog-ver">${ver}</span>
+            <span class="changelog-date">${escapeHTML(dateStr)}</span>
+          </div>
+          <ul class="changelog-bullets">${bullets}</ul>
+        </article>`;
+    });
+
+    container.innerHTML = entries.join("");
   }
 
   // 2. Interactive Animated Pixel Pet Hero Stage (5 compact iconic pets in 1 clean row!)
