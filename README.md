@@ -92,8 +92,14 @@ A lightweight native 8-bit desktop companion for macOS that quietly watches back
 
 1. Download **`PikoPet-1.0.0.dmg`** (or **`PikoPet-1.0.0.zip`**) from the [Latest Release](https://github.com/outlawcode/pikopet/releases/latest).
 2. Drag **`PikoPet.app`** into your **`/Applications`** folder and open it.
-3. **Optional — Enable Full Cross-App Coverage:** Open **Activity** inside PikoPet and click **Grant Access…** to enable Dock badge monitoring and **Watch Window** title alerts in *System Settings → Privacy & Security → Accessibility*. Heavy CPU task detection and `~/Downloads` monitoring work automatically even without Accessibility permission.
-4. **Built-In Auto-Updates:** PikoPet checks GitHub Releases automatically in the background and lets you install new versions in one click from **About → Check for Updates** or the Menu Bar (`⌘U`).
+3. **First Launch (macOS Gatekeeper):** Because PikoPet is an indie free app without a paid Apple Developer notarization ticket, macOS may block the first launch:
+   - Go to **System Settings → Privacy & Security** and click **Open Anyway**.
+   - If macOS says *"PikoPet.app is damaged and can't be opened"* or *"can't be verified"*, clear the quarantine flag once in Terminal:
+     ```bash
+     xattr -cr /Applications/PikoPet.app
+     ```
+4. **Optional — Enable Full Cross-App Coverage:** Open **Activity** inside PikoPet and click **Grant Access…** to enable Dock badge monitoring and **Watch Window** title alerts in *System Settings → Privacy & Security → Accessibility*. Heavy CPU task detection and `~/Downloads` monitoring work automatically even without Accessibility permission.
+5. **Built-In Auto-Updates:** PikoPet checks GitHub Releases automatically in the background and lets you install new versions in one click from **About → Check for Updates** or the Menu Bar (`⌘U`).
 
 ### Optional CLI / Agent Hooks
 
