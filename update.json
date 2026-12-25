@@ -5,5 +5,5 @@
   "notes": "Initial macOS release with 45 pixel companions, Smart Companion context awareness (music, movie popcorn, coding/design props, cursor curiosity, daily greetings, and Window Perch), per-pet custom renaming, 14 species-tailored Play Mode games with exact collision physics, 180 unique idle quirks, cloud-themed pixel DMG installer, and built-in automatic updates.",
   "downloadURL": "https://github.com/outlawcode/pikopet/releases/download/v1.0.0/PikoPet-1.0.0.zip",
   "releasePageURL": "https://github.com/outlawcode/pikopet/releases/tag/v1.0.0",
-  "sha256": "db5741ac6e432f6f06087d3ff3ba2c18ca76344a9d23af50cc108bb54d846aea"
+  "sha256": "4e93444aebc5892e87948a9974c30574c8cc2b0e235db2e20a1a90a72c4b0e68"
 }
