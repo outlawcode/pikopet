@@ -244,6 +244,106 @@ img {
   color: var(--ink-soft);
 }
 
+/* Authentic 8-Bit Stepped Pixel Download Buttons (Zero smooth curves!) */
+.btn-pixel {
+  position: relative;
+  border: none;
+  border-radius: 0;
+  background: #ffd847;
+  color: var(--ink);
+  font-family: "Pixelify Sans", "JetBrains Mono", monospace;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  margin: 3px;
+  box-shadow:
+    /* 8-bit inner bevel highlights & warm amber bottom shade */
+    inset 0 3px 0 0 #fff4b2,
+    inset 3px 0 0 0 #ffe97d,
+    inset 0 -4px 0 0 #df9a18,
+    inset -3px 0 0 0 #e6aa22,
+    /* outer stepped pixel outline (notched 8-bit corners) */
+    0 -3px 0 0 #1c1826,
+    0 3px 0 0 #1c1826,
+    -3px 0 0 0 #1c1826,
+    3px 0 0 0 #1c1826,
+    /* chunky stepped 8-bit drop shadow */
+    3px 6px 0 0 #1c1826,
+    0 6px 0 0 #1c1826;
+  transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), background 0.1s ease;
+}
+
+/* Crisp 8-bit specular glint pixel at top-left */
+.btn-pixel::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  width: 6px;
+  height: 3px;
+  background: #ffffff;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.btn-pixel:hover {
+  background: #ffe166;
+  transform: translate(-1px, -2px);
+  box-shadow:
+    inset 0 3px 0 0 #fff8cc,
+    inset 3px 0 0 0 #ffef99,
+    inset 0 -4px 0 0 #df9a18,
+    inset -3px 0 0 0 #e6aa22,
+    0 -3px 0 0 #1c1826,
+    0 3px 0 0 #1c1826,
+    -3px 0 0 0 #1c1826,
+    3px 0 0 0 #1c1826,
+    4px 8px 0 0 #1c1826,
+    1px 8px 0 0 #1c1826;
+}
+
+.btn-pixel:active {
+  transform: translate(1px, 3px);
+  box-shadow:
+    inset 0 3px 0 0 #e6aa22,
+    inset 3px 0 0 0 #e6aa22,
+    inset 0 -2px 0 0 #fff4b2,
+    0 -3px 0 0 #1c1826,
+    0 3px 0 0 #1c1826,
+    -3px 0 0 0 #1c1826,
+    3px 0 0 0 #1c1826;
+}
+
+.btn-pixel-lg {
+  padding: 11px 20px 13px;
+  gap: 11px;
+}
+
+.btn-pixel-lg .btn-stack strong {
+  font-family: "Pixelify Sans", monospace;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.btn-pixel-lg .btn-stack small {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5b4514;
+  margin-top: 2px;
+}
+
+.btn-pixel-sm {
+  padding: 7px 14px 9px;
+  font-size: 15px;
+  gap: 8px;
+}
+
+.btn-pixel.perched-dl {
+  margin-bottom: -14px;
+}
+
 /* Hero Section (Open Sky with Drifting Clouds Underneath — Zero Hard Border!) */
 .hero {
   position: relative;
