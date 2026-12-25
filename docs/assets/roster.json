@@ -1,0 +1,317 @@
+[
+  {
+    "id": "mochi",
+    "name": "Mochi",
+    "species": "Orange Tabby",
+    "tagline": "Warm tabby cat that naps quietly until your task finishes.",
+    "accent": "#E88B38"
+  },
+  {
+    "id": "kuro",
+    "name": "Kuro",
+    "species": "Black Cat",
+    "tagline": "Golden-eyed black cat wearing a lucky red bell collar.",
+    "accent": "#D9A826"
+  },
+  {
+    "id": "shiba",
+    "name": "Shiba",
+    "species": "Shiba Inu",
+    "tagline": "Loyal Shiba with curled tail, always alert for finished work.",
+    "accent": "#DF8F44"
+  },
+  {
+    "id": "corgi",
+    "name": "Corgi",
+    "species": "Pembroke Corgi",
+    "tagline": "Big-eared loaf dog with an unstoppable bouncy waddle.",
+    "accent": "#E89B4C"
+  },
+  {
+    "id": "piyo",
+    "name": "Piyo",
+    "species": "Yellow Duckling",
+    "tagline": "Plump duckling that flaps eagerly whenever something completes.",
+    "accent": "#E8B923"
+  },
+  {
+    "id": "kero",
+    "name": "Kero",
+    "species": "Tree Frog",
+    "tagline": "Rosy-cheeked green frog with a lightning-fast pink tongue.",
+    "accent": "#4BB556"
+  },
+  {
+    "id": "boba",
+    "name": "Boba",
+    "species": "Yuzu Capybara",
+    "tagline": "Unbothered capybara balancing a fresh yuzu on its head.",
+    "accent": "#B87D52"
+  },
+  {
+    "id": "kitsune",
+    "name": "Kitsune",
+    "species": "Red Fox",
+    "tagline": "Clever red fox with a huge fluffy white-tipped tail.",
+    "accent": "#E26436"
+  },
+  {
+    "id": "bamboo",
+    "name": "Bamboo",
+    "species": "Giant Panda",
+    "tagline": "Sleepy panda who always wakes right on cue when you're needed.",
+    "accent": "#52A868"
+  },
+  {
+    "id": "pingu",
+    "name": "Pingu",
+    "species": "Little Penguin",
+    "tagline": "Scarf-wearing penguin cheering on your background jobs.",
+    "accent": "#4B7AC9"
+  },
+  {
+    "id": "usagi",
+    "name": "Usagi",
+    "species": "White Bunny",
+    "tagline": "Long-eared snow bunny with bouncy ears and quick hops.",
+    "accent": "#E87A96"
+  },
+  {
+    "id": "slime",
+    "name": "Slime",
+    "species": "RPG Slime",
+    "tagline": "Classic glossy blue slime that squishes and springs upward.",
+    "accent": "#3A9CE8"
+  },
+  {
+    "id": "draco",
+    "name": "Draco",
+    "species": "Mini Dragon",
+    "tagline": "Winged emerald dragon that puffs fire on urgent alerts.",
+    "accent": "#3AA872"
+  },
+  {
+    "id": "bipboop",
+    "name": "BipBoop",
+    "species": "Retro Robot",
+    "tagline": "CRT-headed bot whose LED visor changes color with task priority.",
+    "accent": "#35B8CC"
+  },
+  {
+    "id": "boo",
+    "name": "Boo",
+    "species": "Friendly Ghost",
+    "tagline": "Weightless little ghost gliding calmly in the corner of your screen.",
+    "accent": "#8A7CE8"
+  },
+  {
+    "id": "finn",
+    "name": "Finn",
+    "species": "Chubby Shark",
+    "tagline": "Friendly ocean shark with a toothy smile and big dorsal fin.",
+    "accent": "#5CA2D6"
+  },
+  {
+    "id": "axol",
+    "name": "Axol",
+    "species": "Pink Axolotl",
+    "tagline": "Eternal smiling salamander with fluffy magenta gill frills.",
+    "accent": "#E85490"
+  },
+  {
+    "id": "tako",
+    "name": "Tako",
+    "species": "Baby Octopus",
+    "tagline": "Wiggly coral octopus who juggles pearls while your builds finish.",
+    "accent": "#F67084"
+  },
+  {
+    "id": "dino",
+    "name": "Rexy",
+    "species": "Chubby T-Rex",
+    "tagline": "Tiny-armed mint dinosaur stomping excitedly for completed work.",
+    "accent": "#5CC474"
+  },
+  {
+    "id": "hammy",
+    "name": "Hammy",
+    "species": "Golden Hamster",
+    "tagline": "Plump golden hamster stuffing sunflower seeds in both cheeks.",
+    "accent": "#F6BA68"
+  },
+  {
+    "id": "hoot",
+    "name": "Hoot",
+    "species": "Snowy Owl",
+    "tagline": "Big-eyed snowy owl keeping quiet night watch over long jobs.",
+    "accent": "#B69C84"
+  },
+  {
+    "id": "kuma",
+    "name": "Kuma",
+    "species": "Honey Bear",
+    "tagline": "Warm teddy bear cub who loves golden honey and calm desks.",
+    "accent": "#A46C44"
+  },
+  {
+    "id": "reddie",
+    "name": "Reddie",
+    "species": "Red Panda",
+    "tagline": "Fluffy striped-tail red panda striking heroic tiny-paw poses.",
+    "accent": "#DA5C2C"
+  },
+  {
+    "id": "pip",
+    "name": "Pip",
+    "species": "Spiky Hedgehog",
+    "tagline": "Shy little hedgehog curling into a cozy spiky ball between alerts.",
+    "accent": "#8A6652"
+  },
+  {
+    "id": "zippy",
+    "name": "Zippy",
+    "species": "Space Alien",
+    "tagline": "Three-eyed retro Martian beaming signals whenever tasks complete.",
+    "accent": "#80E05C"
+  },
+  {
+    "id": "mushy",
+    "name": "Mushy",
+    "species": "Mushroom Sprite",
+    "tagline": "Spotted red mushroom spirit hiding under its cap when sleepy.",
+    "accent": "#E64A54"
+  },
+  {
+    "id": "uni",
+    "name": "Uni",
+    "species": "Chubby Unicorn",
+    "tagline": "Pastel rainbow-maned pony bringing cozy magic to your corner.",
+    "accent": "#B884E8"
+  },
+  {
+    "id": "toto",
+    "name": "Toto",
+    "species": "Baby Sea Turtle",
+    "tagline": "Unhurried emerald sea turtle swimming steadily through background jobs.",
+    "accent": "#309C56"
+  },
+  {
+    "id": "nori",
+    "name": "Nori",
+    "species": "River Otter",
+    "tagline": "Playful river otter juggling its favorite pebble while waiting.",
+    "accent": "#92684E"
+  },
+  {
+    "id": "buzzy",
+    "name": "Buzzy",
+    "species": "Chubby Bumblebee",
+    "tagline": "Striped fuzzy bumblebee buzzing happily around completed builds.",
+    "accent": "#E8B824"
+  },
+  {
+    "id": "hippo",
+    "name": "Moomoo",
+    "species": "Chubby Hippo",
+    "tagline": "Plump lavender river hippo with giant yawns and a soft heart.",
+    "accent": "#9E90B8"
+  },
+  {
+    "id": "tiger",
+    "name": "Tora",
+    "species": "Baby Tiger",
+    "tagline": "Striped orange tiger cub cheering fiercely when builds finish.",
+    "accent": "#F8902A"
+  },
+  {
+    "id": "monkey",
+    "name": "Kiki",
+    "species": "Cheeky Monkey",
+    "tagline": "Playful banana-juggling monkey keeping watch over busy tabs.",
+    "accent": "#9C623C"
+  },
+  {
+    "id": "lion",
+    "name": "Leo",
+    "species": "Sunny Lion",
+    "tagline": "Fluffy-maned little king who naps regally between background tasks.",
+    "accent": "#D68228"
+  },
+  {
+    "id": "elephant",
+    "name": "Peanut",
+    "species": "Baby Elephant",
+    "tagline": "Big-eared little elephant trumpeting happily when work completes.",
+    "accent": "#8FA6C4"
+  },
+  {
+    "id": "koala",
+    "name": "Koko",
+    "species": "Sleepy Koala",
+    "tagline": "Cozy eucalyptus-loving koala who wakes right up for urgent alerts.",
+    "accent": "#8E96A4"
+  },
+  {
+    "id": "giraffe",
+    "name": "Gigi",
+    "species": "Mini Giraffe",
+    "tagline": "Spotted little giraffe stretching high to spot finished windows.",
+    "accent": "#E8B634"
+  },
+  {
+    "id": "pig",
+    "name": "Pochi",
+    "species": "Chubby Piglet",
+    "tagline": "Rosy-cheeked pink piglet who loves mud puddles and snack breaks.",
+    "accent": "#F08CAE"
+  },
+  {
+    "id": "cow",
+    "name": "Milky",
+    "species": "Spotted Cow",
+    "tagline": "Gentle spotted cow ringing its golden cowbell for completed jobs.",
+    "accent": "#6E7484"
+  },
+  {
+    "id": "sheep",
+    "name": "Fluff",
+    "species": "Cloud Sheep",
+    "tagline": "Extra-puffy wool cloud sheep hopping calmly across your corner.",
+    "accent": "#B8AEA2"
+  },
+  {
+    "id": "croc",
+    "name": "Snap",
+    "species": "Happy Crocodile",
+    "tagline": "Toothy emerald river croc snapping happily at completed downloads.",
+    "accent": "#44B05C"
+  },
+  {
+    "id": "whale",
+    "name": "Moby",
+    "species": "Blue Whale",
+    "tagline": "Joyful baby blue whale blasting sparkling spouts when tasks finish.",
+    "accent": "#4288D8"
+  },
+  {
+    "id": "deer",
+    "name": "Fawn",
+    "species": "Spotted Fawn",
+    "tagline": "Gentle woodland fawn whose little antlers bloom between tasks.",
+    "accent": "#D48E54"
+  },
+  {
+    "id": "raccoon",
+    "name": "Bandit",
+    "species": "Masked Raccoon",
+    "tagline": "Mischievous snack-washing raccoon keeping an eye on your apps.",
+    "accent": "#7A8092"
+  },
+  {
+    "id": "alpaca",
+    "name": "Coco",
+    "species": "Fluffy Alpaca",
+    "tagline": "Fluffy-bangs alpaca grooving peacefully in the corner of your screen.",
+    "accent": "#D8A67C"
+  }
+]

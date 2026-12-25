@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PikoPet — 8-Bit macOS Desktop Companion & Task Watcher</title>
+  <meta name="description" content="A cozy native macOS 8-bit desktop companion with 45 hand-crafted pixel pets that watch your background builds, downloads, and tasks—and hang out with you in between." />
+  <meta property="og:title" content="PikoPet — 8-Bit macOS Desktop Companion" />
+  <meta property="og:description" content="45 hand-crafted pixel pets for macOS 14+ that watch your background work, vibe to your music, and play on your desktop." />
+  <meta property="og:image" content="assets/shots/shot_main.png" />
+  <link rel="icon" type="image/png" href="assets/AppIcon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <img src="assets/AppIcon.png" alt="PikoPet App Icon" class="brand-icon" />
+        <span class="brand-name">PikoPet</span>
+        <span class="pill-mono" id="nav-version">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#companions">45 Pets</a>
+        <a href="#install">Install</a>
+      </nav>
+
+      <a class="btn btn-sunny btn-sm" id="nav-download" href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg">
+        <img src="assets/props/nav_pets.png" alt="" class="px-icon" />
+        <span>Download</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="pixel-cloud cloud-a" aria-hidden="true"></div>
+      <div class="pixel-cloud cloud-b" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <img src="assets/props/nav_pets.png" alt="" class="px-icon" />
+            <span>macOS 14+ · 100% Local · Free</span>
+          </div>
+
+          <h1>A tiny 8-bit friend that watches your background tasks.</h1>
+
+          <p class="hero-lead">
+            Working in one window while a build, export, download, or AI job finishes in another?
+            Your pixel companion hops up in the corner with a retro speech bubble—and keeps you
+            company with music, games, and silly antics in between.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" id="hero-dmg-btn" href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg">
+              <img src="assets/props/act_alert.png" alt="" class="px-icon-md" />
+              <span class="btn-stack">
+                <strong>Download for macOS</strong>
+                <small id="dmg-meta">PikoPet-1.0.0.dmg · 2.3 MB</small>
+              </span>
+            </a>
+
+            <a class="btn btn-cream btn-lg" id="hero-zip-btn" href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.zip">
+              <span>Direct .zip</span>
+            </a>
+          </div>
+
+          <!-- Live GitHub Download Counter & Quick Facts -->
+          <div class="stats-strip">
+            <a class="dl-counter-pill" href="https://github.com/outlawcode/pikopet/releases" target="_blank" rel="noopener">
+              <img src="assets/props/act_happy.png" alt="" class="px-icon" />
+              <span id="download-count-text">Loading downloads…</span>
+            </a>
+            <span class="stat-dot" aria-hidden="true">·</span>
+            <span class="stat-item"><strong>45</strong> pixel pets</span>
+            <span class="stat-dot" aria-hidden="true">·</span>
+            <span class="stat-item"><strong>180</strong> idle quirks</span>
+            <span class="stat-dot" aria-hidden="true">·</span>
+            <span class="stat-item">Zero tracking</span>
+          </div>
+        </div>
+
+        <!-- Interactive Live Desktop Corner Playground -->
+        <div class="hero-stage-wrap">
+          <div class="mini-mac-window">
+            <div class="mini-mac-bar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <span class="mini-mac-title">Desktop Corner — Interactive Preview</span>
+              <span class="mini-mac-status" id="stage-status">Idle</span>
+            </div>
+
+            <div class="mini-desktop" id="mini-desktop">
+              <!-- Live Pixel RPG Speech Bubble -->
+              <div class="rpg-bubble hidden" id="demo-bubble" role="status">
+                <div class="rpg-bubble-head">
+                  <span class="rpg-app-dot"></span>
+                  <span class="rpg-app-name" id="demo-bubble-app">Terminal</span>
+                  <button class="rpg-close" id="demo-bubble-close" type="button" aria-label="Dismiss notification">×</button>
+                </div>
+                <div class="rpg-bubble-title" id="demo-bubble-title">Build finished · 0 errors</div>
+                <div class="rpg-bubble-sub" id="demo-bubble-sub">Click to jump straight back to window</div>
+                <div class="rpg-tail" aria-hidden="true"></div>
+              </div>
+
+              <!-- Animated Sprite + Smart Context Props -->
+              <div class="stage-pet-anchor" id="stage-pet-anchor">
+                <!-- Pulsing speaker for music mode -->
+                <div class="stage-speaker hidden" id="stage-speaker">
+                  <img src="assets/props/ctx_speaker.png" alt="" class="px-art speaker-img" />
+                  <img src="assets/props/ctx_music.png" alt="" class="px-art float-note note-a" />
+                  <span class="float-note note-b">♪</span>
+                </div>
+
+                <!-- Live Pet Canvas (renders real 32x32 sprite sheet frames!) -->
+                <div class="pet-canvas-wrap">
+                  <canvas id="hero-pet-canvas" width="128" height="128" aria-label="Interactive animated pixel pet"></canvas>
+                  <img src="assets/props/acc_headphones.png" alt="" id="stage-headphones" class="stage-headphones hidden" />
+                  <!-- Typing laptop + animated paws -->
+                  <div class="stage-laptop hidden" id="stage-laptop">
+                    <img src="assets/props/ctx_laptop.png" alt="" class="px-art laptop-img" />
+                    <span class="tap-paw paw-l"></span>
+                    <span class="tap-paw paw-r"></span>
+                    <span class="code-spark"></span>
+                  </div>
+                </div>
+                <div class="pet-ground-shadow" aria-hidden="true"></div>
+              </div>
+
+              <!-- Pointed pixel grass edge -->
+              <div class="mini-grass" aria-hidden="true"></div>
+            </div>
+
+            <!-- Interactive Mode Buttons -->
+            <div class="stage-controls">
+              <div class="stage-btn-group">
+                <button type="button" class="chip-btn active" data-demo="idle">
+                  <img src="assets/props/act_idle.png" alt="" class="px-icon" />
+                  Chill
+                </button>
+                <button type="button" class="chip-btn" data-demo="alert">
+                  <img src="assets/props/act_alert.png" alt="" class="px-icon" />
+                  Task Done
+                </button>
+                <button type="button" class="chip-btn" data-demo="music">
+                  <img src="assets/props/ctx_music.png" alt="" class="px-icon" />
+                  Music
+                </button>
+                <button type="button" class="chip-btn" data-demo="coding">
+                  <img src="assets/props/ctx_laptop.png" alt="" class="px-icon" />
+                  Typing
+                </button>
+                <button type="button" class="chip-btn" data-demo="quirk">
+                  <img src="assets/props/act_quirk.png" alt="" class="px-icon" />
+                  Goof!
+                </button>
+              </div>
+
+              <div class="stage-pet-switcher" id="stage-pet-switcher" aria-label="Choose demo pet"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Showcase (Asymmetric Pixel Bento — Zero Generic SaaS Slop) -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">
+            <img src="assets/props/nav_activity.png" alt="" class="px-icon" />
+            Built for everyday macOS flow
+          </span>
+          <h2>Quiet while you focus. Lively when something finishes.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Background Watcher (Wide) -->
+          <article class="card bento-wide card-sky">
+            <div class="card-top">
+              <img src="assets/props/nav_activity.png" alt="" class="px-icon-lg" />
+              <div>
+                <h3>Cross-App Background Watcher</h3>
+                <p>No fragile scripts required. PikoPet watches your Mac quietly and pops up only when background work actually finishes.</p>
+              </div>
+            </div>
+            <ul class="mini-pill-list">
+              <li><img src="assets/props/act_watch.png" alt="" class="px-icon" /> Heavy builds, exports & renders</li>
+              <li><img src="assets/props/act_alert.png" alt="" class="px-icon" /> Completed ~/Downloads files</li>
+              <li><img src="assets/props/nav_activity.png" alt="" class="px-icon" /> Dock badges & watched window titles</li>
+              <li><img src="assets/props/act_happy.png" alt="" class="px-icon" /> Stacked envelopes when 2+ tasks finish at once</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Smart Companion -->
+          <article class="card card-cream">
+            <div class="card-top">
+              <img src="assets/props/ctx_speaker.png" alt="" class="px-icon-lg" />
+              <div>
+                <h3>Smart Companion</h3>
+                <p>Senses what you’re doing 100% locally—never reading keystrokes, clipboard text, or screen pixels.</p>
+              </div>
+            </div>
+            <div class="prop-row-showcase">
+              <div class="prop-badge"><img src="assets/props/ctx_speaker.png" alt="" class="px-icon-md" /><span>Headphones + speaker for music</span></div>
+              <div class="prop-badge"><img src="assets/props/ctx_laptop.png" alt="" class="px-icon-md" /><span>Taps a mini laptop while you type</span></div>
+              <div class="prop-badge"><img src="assets/props/ctx_popcorn.png" alt="" class="px-icon-md" /><span>Grabs popcorn for full-screen video</span></div>
+              <div class="prop-badge"><img src="assets/props/ctx_camera.png" alt="" class="px-icon-md" /><span>Poses when you take a screenshot</span></div>
+            </div>
+          </article>
+
+          <!-- Card 3: 14 Species Play Mode Games -->
+          <article class="card card-cream">
+            <div class="card-top">
+              <img src="assets/props/toy_ball.png" alt="" class="px-icon-lg" />
+              <div>
+                <h3>14 Species-Tailored Play Games</h3>
+                <p>Open an open-air desktop playground matched to each animal—draggable anywhere, with real jump arcs, ground dust, water splashes, and exact hitboxes.</p>
+              </div>
+            </div>
+            <div class="toy-chip-row">
+              <span class="toy-chip"><img src="assets/props/toy_ball.png" alt="" class="px-icon" /> Fetch Ball</span>
+              <span class="toy-chip"><img src="assets/props/toy_leaves.png" alt="" class="px-icon" /> Treetop Leaves</span>
+              <span class="toy-chip"><img src="assets/props/toy_pounce.png" alt="" class="px-icon" /> Bush Pounce</span>
+              <span class="toy-chip"><img src="assets/props/toy_splash.png" alt="" class="px-icon" /> Ocean Splash</span>
+              <span class="toy-chip"><img src="assets/props/toy_bubble.png" alt="" class="px-icon" /> Bubble Pop</span>
+              <span class="toy-chip"><img src="assets/props/toy_starbeam.png" alt="" class="px-icon" /> Starbeam</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Care, Rename, Wardrobe & Privacy (Wide) -->
+          <article class="card bento-wide card-warm">
+            <div class="card-top">
+              <img src="assets/props/nav_care.png" alt="" class="px-icon-lg" />
+              <div>
+                <h3>Individual Care, Custom Names & Try-On Wardrobe</h3>
+                <p>Every single one of the 45 companions keeps its own nickname, stars, hunger, mood, favorite food, and unlocked outfits. Preview any hat in the Live Mirror before spending stars.</p>
+              </div>
+            </div>
+            <ul class="mini-pill-list">
+              <li><img src="assets/props/act_rename.png" alt="" class="px-icon" /> Rename every pet individually</li>
+              <li><img src="assets/props/acc_crown.png" alt="" class="px-icon" /> Safe Try-On before Buy</li>
+              <li><img src="assets/props/act_sleep.png" alt="" class="px-icon" /> Auto-hides in meetings & screen share</li>
+              <li><img src="assets/props/nav_settings.png" alt="" class="px-icon" /> Window Perch + automatic updates</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real App Screenshots -->
+    <section class="section section-tinted" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">
+            <img src="assets/props/ctx_camera.png" alt="" class="px-icon" />
+            Real macOS screenshots
+          </span>
+          <h2>See PikoPet up close.</h2>
+        </div>
+
+        <div class="shots-tabs" role="tablist">
+          <button type="button" class="shot-tab active" data-shot="main" role="tab" aria-selected="true">
+            <img src="assets/props/nav_pets.png" alt="" class="px-icon" />
+            Spotlight Pet Selector
+          </button>
+          <button type="button" class="shot-tab" data-shot="quirks" role="tab" aria-selected="false">
+            <img src="assets/props/act_quirk.png" alt="" class="px-icon" />
+            180 Silly Idle Quirks
+          </button>
+          <button type="button" class="shot-tab" data-shot="dmg" role="tab" aria-selected="false">
+            <img src="assets/props/nav_about.png" alt="" class="px-icon" />
+            Pixel Cloud Installer (.dmg)
+          </button>
+        </div>
+
+        <div class="shot-frame card">
+          <img id="active-shot-img" src="assets/shots/shot_main.png" alt="PikoPet Spotlight Pet Selector window on macOS" class="shot-img" />
+          <div class="shot-caption-bar">
+            <span id="active-shot-caption">Spotlight Carousel with 45 companions, 10 custom 8-bit action controls, and instant custom renaming.</span>
+            <button type="button" class="btn btn-cream btn-xs" id="zoom-shot-btn">Inspect Full Size</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 45 Hand-Crafted Companions -->
+    <section class="section" id="companions">
+      <div class="container">
+        <div class="roster-header">
+          <div>
+            <span class="section-tag">
+              <img src="assets/props/act_dice.png" alt="" class="px-icon" />
+              3,510 hand-crafted frames
+            </span>
+            <h2>Meet all 45 companions.</h2>
+            <p class="section-sub">Starts with <strong>Corgi</strong> by default. Hover or click any pet to see its silly quirk pose!</p>
+          </div>
+
+          <div class="roster-tools">
+            <input type="search" id="roster-search" class="pixel-input" placeholder="Search name or species…" aria-label="Search 45 pets" />
+            <button type="button" class="btn btn-cream btn-sm" id="roster-random">
+              <img src="assets/props/act_dice.png" alt="" class="px-icon" />
+              Random
+            </button>
+          </div>
+        </div>
+
+        <!-- Selected Pet Spotlight Bar inside Roster -->
+        <div class="roster-detail card" id="roster-detail">
+          <div class="roster-detail-sprites">
+            <img id="detail-idle" src="assets/pets/corgi.png" alt="Corgi idle" class="px-art detail-sprite" />
+            <img id="detail-quirk" src="assets/pets/corgi_quirk.png" alt="Corgi quirk" class="px-art detail-sprite" />
+          </div>
+          <div class="roster-detail-copy">
+            <div class="detail-title-row">
+              <strong id="detail-name">Corgi</strong>
+              <span class="pill-mono" id="detail-species">Pembroke Corgi</span>
+            </div>
+            <p id="detail-tagline">Big-eared loaf dog with an unstoppable bouncy waddle.</p>
+          </div>
+        </div>
+
+        <div class="roster-grid" id="roster-grid"></div>
+      </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section class="section section-tinted" id="install">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">
+            <img src="assets/props/nav_help.png" alt="" class="px-icon" />
+            Install in 15 seconds
+          </span>
+          <h2>Ready to adopt your desktop buddy?</h2>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-steps">
+            <div class="step-card card">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Download the installer</h3>
+                <p>Grab the lightweight <strong>2.3 MB</strong> macOS disk image below (supports macOS 14 Sonoma &amp; newer, Apple Silicon &amp; Universal).</p>
+                <div class="step-actions">
+                  <a class="btn btn-primary btn-sm" id="install-dmg-btn" href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg">
+                    Download PikoPet-1.0.0.dmg
+                  </a>
+                  <span class="pill-mono" id="install-dl-count">v1.0.0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-card card">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Drag PikoPet into Applications</h3>
+                <p>Double-click <code>PikoPet-1.0.0.dmg</code> to open the cloud installer window, then drag <strong>PikoPet.app</strong> onto the <strong>Applications</strong> folder.</p>
+              </div>
+            </div>
+
+            <div class="step-card card">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Open &amp; allow first launch</h3>
+                <p>Open <strong>PikoPet</strong> from Applications. If macOS displays a Gatekeeper warning on first launch:</p>
+                <ul class="note-list">
+                  <li>Right-click <code>PikoPet.app</code> → click <strong>Open</strong>, or open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</li>
+                  <li><em>Optional:</em> Enable <strong>Accessibility</strong> in the <em>Activity</em> tab if you want PikoPet to detect background window title changes.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Optional CLI / Agent Hook Disclosure -->
+            <details class="hook-box card">
+              <summary>
+                <img src="assets/props/ctx_laptop.png" alt="" class="px-icon" />
+                <span>Optional: Trigger PikoPet from Terminal, Scripts, or AI Agents</span>
+              </summary>
+              <div class="hook-body">
+                <p>PikoPet listens locally on <code>127.0.0.1:47892</code> and supports <code>pikopet://</code> URLs so your scripts can ping your pet directly:</p>
+                <div class="code-line">
+                  <code id="curl-cmd">curl -s -X POST http://127.0.0.1:47892/notify -d '{"title":"Build finished","app":"Terminal"}'</code>
+                  <button type="button" class="copy-btn" data-copy="curl-cmd">Copy</button>
+                </div>
+                <div class="code-line">
+                  <code id="url-cmd">open "pikopet://done?title=Render+complete&amp;app=Blender&amp;priority=normal"</code>
+                  <button type="button" class="copy-btn" data-copy="url-cmd">Copy</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="install-visual">
+            <div class="card dmg-preview-card">
+              <img src="assets/shots/shot_dmg.png" alt="PikoPet cloud-themed macOS DMG installer" />
+              <div class="dmg-meta-bar">
+                <span>Built-in automatic updates with SHA-256 verification</span>
+                <a href="https://github.com/outlawcode/pikopet/releases" target="_blank" rel="noopener">All Releases →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sunny Pixel Meadow Footer -->
+  <footer class="meadow-footer">
+    <div class="meadow-pets container" aria-hidden="true">
+      <img src="assets/pets/corgi.png" alt="" class="px-art meadow-pet" />
+      <img src="assets/pets/pingu_quirk.png" alt="" class="px-art meadow-pet" />
+      <img src="assets/pets/finn.png" alt="" class="px-art meadow-pet" />
+    </div>
+    <div class="meadow-grass-strip">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <strong>© 2026 outlawcode</strong>
+          <span>·</span>
+          <span>PikoPet for macOS 14+</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/outlawcode/pikopet" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/outlawcode/pikopet/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg">Download .dmg</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Screenshots -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Full size screenshot">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
