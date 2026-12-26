@@ -12,7 +12,7 @@ A lightweight native 8-bit desktop companion for macOS and Windows that quietly 
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=flat-square)
 ![Companions](https://img.shields.io/badge/Companions-45%20Pixel%20Pets-4BB556?style=flat-square)
 
-**[Visit Landing Page](https://outlawcode.github.io/pikopet/)** · **[macOS v1.1.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.dmg)** · **[macOS (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.zip)** · **[Windows (.exe — Releases)](https://github.com/outlawcode/pikopet/releases)**
+**[Visit Landing Page](https://outlawcode.github.io/pikopet/)** · **[macOS v1.1.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.dmg)** · **[macOS (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.zip)** · **[Windows 10/11 Installer (.exe)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-Setup-1.1.0.exe)** · **[Windows Portable (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0-win-x64.zip)**
 
 ![PikoPet Preview](PikoPet-Preview.png)
 
@@ -90,6 +90,16 @@ A lightweight native 8-bit desktop companion for macOS and Windows that quietly 
 ---
 
 ## Installation & Setup
+
+### Windows 10 & 11 (x64)
+
+1. Download **`PikoPet-Setup-1.1.0.exe`** (pixel-art installer) or **`PikoPet-1.1.0-win-x64.zip`** (portable) from the [Latest Release](https://github.com/outlawcode/pikopet/releases/latest).
+2. Run **`PikoPet-Setup-1.1.0.exe`** — no separate .NET runtime download required (100% self-contained & local).
+3. If Windows SmartScreen appears on first run (unpaid indie build), click **More info → Run anyway**.
+4. **Optional Hooks:** Open **Work & Focus → Automation** inside PikoPet to install the 1-click PowerShell `$PROFILE` hook or copy the Claude Code Stop hook JSON.
+5. **Built-In Auto-Updates:** PikoPet checks `update-windows.json` automatically in the background and verifies SHA-256 before installing updates.
+
+### macOS (14+)
 
 1. Download **`PikoPet-1.1.0.dmg`** (or **`PikoPet-1.1.0.zip`**) from the [Latest Release](https://github.com/outlawcode/pikopet/releases/latest).
 2. Drag **`PikoPet.app`** into your **`/Applications`** folder and open it.

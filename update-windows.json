@@ -1,0 +1,11 @@
+{
+  "version": "1.1.0",
+  "build": 2,
+  "releaseDate": "2026-12-26",
+  "notes": "Native Windows 10/11 release with 1:1 parity: 45 pixel pets (3,510 nearest-neighbor frames), Corgi default companion, 10 species-curated Open-Air Play Mode mini-games, 4 dishes per species, local Brain with 8 live tools & 150+ auto-detected languages, Drag-and-Drop Pet Pocket (Windows.Media.Ocr VI+EN, JPG compress, Web 1600px, EXIF strip, PDF merge, ZIP), 2-Day Local Habit Learner, GSMTC real-music headphones, WASAPI mic/meeting auto-hide, Pomodoro, Sticky To-Do, Health Nudges, Calendar Meeting Radar, RAM Clipboard Pocket, PowerShell & Claude Code hooks, and Local HTTP/URL hooks (127.0.0.1:47892 & pikopet://).",
+  "downloadURL": "https://github.com/outlawcode/pikopet/releases/download/v1.1.0/PikoPet-Setup-1.1.0.exe",
+  "portableURL": "https://github.com/outlawcode/pikopet/releases/download/v1.1.0/PikoPet-1.1.0-win-x64.zip",
+  "releasePageURL": "https://github.com/outlawcode/pikopet/releases/tag/v1.1.0",
+  "sha256": "a47ba19f520722404c0ee0bb2fbe3255f1fe79a27dd2dcba2b657df763d9d089",
+  "portableSha256": "c08baee5a36d41fbba502da67fc04c19a8fbe22cbe62ea1c599158fe8a0baffc"
+}
