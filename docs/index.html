@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <main>
@@ -291,374 +291,27 @@
       <div class="brick-cluster brick-right"></div>
     </div>
 
-    <!-- Single-Window Choreographed Stageshow Product Walkthrough (All 6 Real App Screens!) -->
+    <!-- Real macOS Screen Recording Video (Live App + Desktop Pet in Action!) -->
     <section class="section" id="preview">
       <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <h2>Walk through the real app.</h2>
-            <p class="section-sub">One compact native window — watch the cursor tour every screen from Twin Spotlights to macOS Brain, Pet Pocket &amp; Habits.</p>
-          </div>
-          <button type="button" class="btn btn-cream btn-xs" id="ss-toggle-play" aria-label="Pause or play walkthrough">
-            Pause Tour
-          </button>
+        <div class="section-head">
+          <h2>See PikoPet live on macOS.</h2>
+          <p class="section-sub">Real screen capture of PikoPet running on macOS — twin stage spotlights, 4 species dishes, 10 mini-games, native macOS Brain, Work &amp; Focus, and your desktop pet reacting live beside it.</p>
         </div>
 
-        <div class="ss-stage-outer" id="ss-stage">
-          <!-- Authentic PikoPet macOS Window (Custom 8-Bit Cloud Header + Sidebar + Live Views) -->
-          <div class="ss-window">
-            <!-- Custom 8-Bit Sunlit Sky & Pixel Cloud Header -->
-            <div class="ss-header">
-              <div class="ss-header-clouds" aria-hidden="true">
-                <span class="ss-hc ss-hc-1"></span>
-                <span class="ss-hc ss-hc-2"></span>
-                <span class="ss-hc ss-hc-3"></span>
-              </div>
-              <div class="ss-header-left">
-                <div class="ss-traffic">
-                  <span class="ss-dot ss-red"></span>
-                  <span class="ss-dot ss-yellow"></span>
-                  <span class="ss-dot ss-green"></span>
-                </div>
-                <span class="ss-divider-v"></span>
-                <div class="ss-brand-pill">
-                  <img src="assets/AppIcon.png" alt="" class="ss-app-icon" />
-                  <strong>PikoPet</strong>
-                </div>
-              </div>
-              <div class="ss-header-right">
-                <div class="ss-pet-status-pill">
-                  <img id="ss-hdr-pet-img" src="assets/pets/corgi.png" alt="" class="px-art ss-hdr-pet" />
-                  <span id="ss-hdr-pet-name">Corgi</span>
-                  <span class="ss-hdr-stars">★ <b id="ss-hdr-stars">64</b></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Window Body: Sidebar + Dynamic Screen -->
-            <div class="ss-body">
-              <aside class="ss-sidebar">
-                <div class="ss-nav-group">
-                  <button type="button" class="ss-nav-item active" data-ss-nav="pets" data-target="nav-pets">
-                    <img src="assets/props/nav_pets.png" alt="" class="px-icon" />
-                    <span>Pets</span>
-                  </button>
-                  <button type="button" class="ss-nav-item" data-ss-nav="care" data-target="nav-care">
-                    <img src="assets/props/nav_care.png" alt="" class="px-icon" />
-                    <span>Care &amp; Wardrobe</span>
-                  </button>
-                  <button type="button" class="ss-nav-item" data-ss-nav="brain" data-target="nav-brain">
-                    <img src="assets/props/nav_brain.png" alt="" class="px-icon" />
-                    <span>Brain</span>
-                  </button>
-                  <button type="button" class="ss-nav-item" data-ss-nav="focus" data-target="nav-focus">
-                    <img src="assets/props/nav_focus.png" alt="" class="px-icon" />
-                    <span>Work &amp; Focus</span>
-                  </button>
-                  <button type="button" class="ss-nav-item" data-ss-nav="habits" data-target="nav-habits">
-                    <img src="assets/props/nav_habits.png" alt="" class="px-icon" />
-                    <span>Habits</span>
-                  </button>
-                  <button type="button" class="ss-nav-item" data-ss-nav="activity" data-target="nav-activity">
-                    <img src="assets/props/nav_activity.png" alt="" class="px-icon" />
-                    <span>Activity</span>
-                  </button>
-                </div>
-
-                <div class="ss-nav-footer">
-                  <span class="ss-nav-foot-btn"><img src="assets/props/nav_help.png" alt="" class="px-icon" /> Help</span>
-                  <span class="ss-nav-foot-btn"><img src="assets/props/nav_about.png" alt="" class="px-icon" /> About</span>
-                </div>
-              </aside>
-
-              <!-- Screen Canvas (6 Real PikoPet Screens Cross-Fading Cleanly) -->
-              <div class="ss-main">
-                <!-- SCREEN 1: PETS (Single Active Stage + Frameless Twin-Spotlight Queue) -->
-                <div class="ss-screen active" data-ss-screen="pets">
-                  <div class="ss-pets-hero">
-                    <div class="ss-act-col">
-                      <span class="ss-act-btn"><img src="assets/props/act_idle.png" alt="" class="px-icon" /> Chill</span>
-                      <span class="ss-act-btn"><img src="assets/props/act_walk.png" alt="" class="px-icon" /> Zoomies</span>
-                      <span class="ss-act-btn"><img src="assets/props/act_eat.png" alt="" class="px-icon" /> Nom Nom</span>
-                      <span class="ss-act-btn active" id="ss-goof-btn"><img src="assets/props/act_quirk.png" alt="" class="px-icon" /> Goof 1/4</span>
-                    </div>
-
-                    <div class="ss-pets-center">
-                      <canvas id="ss-pets-canvas" width="112" height="112"></canvas>
-                      <div class="ss-pets-name"><strong id="ss-pets-title">Corgi</strong> <span id="ss-pets-species">· Pembroke Corgi</span></div>
-                      <div class="ss-pets-pills">
-                        <span class="ss-trait-pill" id="ss-pets-food">Bone · 4 dishes</span>
-                        <span class="ss-trait-pill">10 Mini-Games</span>
-                      </div>
-                    </div>
-
-                    <div class="ss-act-col">
-                      <span class="ss-act-btn"><img src="assets/props/act_watch.png" alt="" class="px-icon" /> Peeking</span>
-                      <span class="ss-act-btn"><img src="assets/props/act_alert.png" alt="" class="px-icon" /> Ding!</span>
-                      <span class="ss-act-btn"><img src="assets/props/act_happy.png" alt="" class="px-icon" /> Yay!</span>
-                      <span class="ss-act-btn"><img src="assets/props/act_sleep.png" alt="" class="px-icon" /> Nap Time</span>
-                    </div>
-                  </div>
-
-                  <!-- Frameless Twin-Spotlight Waiting Queue -->
-                  <div class="ss-queue-row">
-                    <div class="ss-q-pet ss-q-back">
-                      <img src="assets/pets/mochi.png" alt="" class="px-art" />
-                      <span>Mochi</span>
-                    </div>
-                    <div class="ss-q-pet" id="ss-q-corgi" data-target="pick-corgi">
-                      <div class="ss-spot-beams" aria-hidden="true"></div>
-                      <img src="assets/pets/corgi.png" alt="" class="px-art" />
-                      <span>Corgi</span>
-                    </div>
-                    <div class="ss-q-pet" id="ss-q-pingu" data-target="pick-pingu">
-                      <div class="ss-spot-beams" aria-hidden="true"></div>
-                      <img src="assets/pets/pingu.png" alt="" class="px-art" />
-                      <span>Pingu</span>
-                    </div>
-                    <div class="ss-q-pet ss-q-back">
-                      <img src="assets/pets/finn.png" alt="" class="px-art" />
-                      <span>Finn</span>
-                    </div>
-                    <div class="ss-q-pet ss-q-far">
-                      <img src="assets/pets/giraffe.png" alt="" class="px-art" />
-                      <span>Gigi</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- SCREEN 2: CARE & WARDROBE (Live Mirror + 4 Foods + 10 Games + Try-On) -->
-                <div class="ss-screen" data-ss-screen="care">
-                  <div class="ss-care-top">
-                    <div class="ss-mirror">
-                      <div class="ss-mirror-pet-wrap">
-                        <canvas id="ss-care-canvas" width="84" height="84"></canvas>
-                        <img src="assets/props/acc_crown.png" alt="" class="px-art ss-mirror-hat hidden" id="ss-mirror-crown" />
-                      </div>
-                      <span class="ss-mirror-badge" id="ss-mirror-badge">Happy &amp; full</span>
-                    </div>
-                    <div class="ss-care-side">
-                      <div class="ss-subhead">Food Menu · 4 species dishes</div>
-                      <div class="ss-food-4">
-                        <div class="ss-mini-tile" id="ss-food-1" data-target="care-food">
-                          <img src="assets/props/food_pingu.png" alt="" class="px-art" />
-                          <span>Salmon</span>
-                          <small>+42%</small>
-                        </div>
-                        <div class="ss-mini-tile">
-                          <img src="assets/props/food_tuna.png" alt="" class="px-art" />
-                          <span>Tuna</span>
-                          <small>+46%</small>
-                        </div>
-                        <div class="ss-mini-tile">
-                          <img src="assets/props/food_sushi.png" alt="" class="px-art" />
-                          <span>Sushi</span>
-                          <small>+50%</small>
-                        </div>
-                        <div class="ss-mini-tile">
-                          <img src="assets/props/food_clam.png" alt="" class="px-art" />
-                          <span>Clam</span>
-                          <small>+34%</small>
-                        </div>
-                      </div>
-
-                      <div class="ss-subhead" style="margin-top:8px;">Wardrobe · Try Before You Buy</div>
-                      <div class="ss-wardrobe-row">
-                        <div class="ss-hat-chip" id="ss-hat-crown" data-target="care-crown">
-                          <img src="assets/props/acc_crown.png" alt="" class="px-art" />
-                          <span>Gold Crown</span>
-                          <small>Try On</small>
-                        </div>
-                        <div class="ss-hat-chip">
-                          <img src="assets/props/acc_headphones.png" alt="" class="px-art" />
-                          <span>Headphones</span>
-                          <small>Owned</small>
-                        </div>
-                        <div class="ss-hat-chip">
-                          <img src="assets/props/acc_sunglasses.png" alt="" class="px-art" />
-                          <span>Pixel Shades</span>
-                          <small>★ 25</small>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="ss-games-strip">
-                    <span class="ss-games-label">Play Arcade · 10 Games:</span>
-                    <span class="ss-game-tag">Ice Fish</span>
-                    <span class="ss-game-tag">Keepy-Uppy</span>
-                    <span class="ss-game-tag">Hop &amp; Dodge</span>
-                    <span class="ss-game-tag">Hide &amp; Seek</span>
-                    <span class="ss-game-tag">Rhythm Dance</span>
-                    <span class="ss-game-tag">+5 more</span>
-                  </div>
-                </div>
-
-                <!-- SCREEN 3: BRAIN (Native macOS On-Device AI + 8 Live Tools + All World Languages) -->
-                <div class="ss-screen" data-ss-screen="brain">
-                  <div class="ss-panel-head">
-                    <div class="ss-panel-title">
-                      <img src="assets/props/nav_brain.png" alt="" class="px-icon" />
-                      <strong>Brain</strong>
-                      <span class="ss-status-ok">● Ready · macOS On-Device</span>
-                    </div>
-                    <span class="ss-lang-pill">🌐 Auto ▾</span>
-                  </div>
-                  <div class="ss-chat-box">
-                    <div class="ss-msg ss-msg-user hidden" id="ss-brain-q">Start 25m focus &amp; check meetings</div>
-                    <div class="ss-msg ss-msg-pet hidden" id="ss-brain-a">
-                      <div class="ss-tool-row">
-                        <span class="ss-tool-badge">Focus 25m</span>
-                        <span class="ss-tool-badge">Calendar</span>
-                      </div>
-                      <div>Started your 25m Focus sprint! Next meeting: <strong>Design Sync at 14:00</strong>.</div>
-                    </div>
-                  </div>
-                  <div class="ss-chat-input-bar">
-                    <span class="ss-chat-draft" id="ss-brain-draft">Ask Pingu in any language…</span>
-                    <span class="ss-send-btn" id="ss-brain-send" data-target="brain-send">Send</span>
-                  </div>
-                </div>
-
-                <!-- SCREEN 4: WORK & FOCUS (Pomodoro + Drag-Drop Pet Pocket OCR/EXIF/PDF/ZIP) -->
-                <div class="ss-screen" data-ss-screen="focus">
-                  <div class="ss-focus-grid">
-                    <div class="ss-focus-box">
-                      <div class="ss-subhead"><img src="assets/props/work_pomodoro.png" alt="" class="px-icon" /> Pomodoro Focus</div>
-                      <div class="ss-pomo-clock" id="ss-pomo-clock">24:58</div>
-                      <div class="ss-pomo-bar"><span style="width:24%"></span></div>
-                      <small class="ss-muted">Focusing · +8 ★ when finished</small>
-                    </div>
-                    <div class="ss-focus-box">
-                      <div class="ss-subhead"><img src="assets/props/work_todo.png" alt="" class="px-icon" /> Sticky To-Do (+5 ★)</div>
-                      <div class="ss-todo-row done">✓ Ship v1.1.0 release notes</div>
-                      <div class="ss-todo-row">○ Review Design Sync deck · 14:00</div>
-                    </div>
-                  </div>
-                  <div class="ss-pocket-box">
-                    <div class="ss-pocket-head">
-                      <span><img src="assets/props/work_pocket.png" alt="" class="px-icon" /> <strong>Pet Pocket</strong> · 2/16 slots</span>
-                      <span class="ss-pocket-toast hidden" id="ss-ocr-toast">✓ Copied 184 chars (VI/EN)!</span>
-                    </div>
-                    <div class="ss-pocket-row">
-                      <span class="ss-file-name">invoice_scan.png <small>420 KB</small></span>
-                      <div class="ss-file-acts">
-                        <span class="ss-fbtn" id="ss-btn-ocr" data-target="focus-ocr">OCR</span>
-                        <span class="ss-fbtn">JPG</span>
-                        <span class="ss-fbtn">No EXIF</span>
-                        <span class="ss-fbtn">ZIP</span>
-                      </div>
-                    </div>
-                    <div class="ss-pocket-row">
-                      <span class="ss-file-name">wireframe_v2.png <small>1.2 MB</small></span>
-                      <div class="ss-file-acts">
-                        <span class="ss-fbtn">OCR</span>
-                        <span class="ss-fbtn">Web</span>
-                        <span class="ss-fbtn ss-fbtn-accent">Merge 2 → PDF</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- SCREEN 5: HABITS (2-Day Auto-Learner + Workday Rhythm) -->
-                <div class="ss-screen" data-ss-screen="habits">
-                  <div class="ss-panel-head">
-                    <div class="ss-panel-title">
-                      <img src="assets/props/nav_habits.png" alt="" class="px-icon" />
-                      <strong>Habits</strong>
-                      <span class="ss-status-ok">Auto-reminds after 2 days</span>
-                    </div>
-                  </div>
-                  <div class="ss-rhythm-3">
-                    <div class="ss-r-tile"><small>Usual Start</small><strong>08:55</strong></div>
-                    <div class="ss-r-tile"><small>Lunch Break</small><strong>12:05</strong></div>
-                    <div class="ss-r-tile"><small>Usual Wrap-Up</small><strong>18:30</strong></div>
-                  </div>
-                  <div class="ss-habit-list">
-                    <div class="ss-habit-row">
-                      <div>
-                        <strong>Check Mail</strong>
-                        <small>App Routine · Weekdays · 09:00</small>
-                      </div>
-                      <span class="ss-badge-green">5 days</span>
-                    </div>
-                    <div class="ss-habit-row">
-                      <div>
-                        <strong>Open Terminal after Antigravity</strong>
-                        <small>App Pair · Daily</small>
-                      </div>
-                      <span class="ss-badge-green">4 days</span>
-                    </div>
-                    <div class="ss-habit-row">
-                      <div>
-                        <strong>Start Focus Sprint</strong>
-                        <small>Focus · Weekdays · 09:30</small>
-                      </div>
-                      <span class="ss-badge-amber">Learning 1/2</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- SCREEN 6: ACTIVITY (Per-App Smart Watch Options) -->
-                <div class="ss-screen" data-ss-screen="activity">
-                  <div class="ss-panel-head">
-                    <div class="ss-panel-title">
-                      <img src="assets/props/nav_activity.png" alt="" class="px-icon" />
-                      <strong>Open Applications</strong>
-                      <span class="ss-muted">Per-app smart defaults</span>
-                    </div>
-                  </div>
-                  <div class="ss-app-list">
-                    <div class="ss-app-row">
-                      <div>
-                        <strong>Antigravity</strong>
-                        <small>Dock badge · Background work · Popups</small>
-                      </div>
-                      <span class="ss-opt-btn active" id="ss-act-opt" data-target="act-options">Options</span>
-                    </div>
-                    <div class="ss-app-row">
-                      <div>
-                        <strong>Zalo</strong>
-                        <small>Dock badge</small>
-                      </div>
-                      <span class="ss-opt-btn">Options</span>
-                    </div>
-                    <div class="ss-app-row">
-                      <div>
-                        <strong>Chrome</strong>
-                        <small>Dock badge · Background work · Window title</small>
-                      </div>
-                      <span class="ss-opt-btn">Options</span>
-                    </div>
-                  </div>
-                  <div class="ss-popover-float hidden" id="ss-act-popover">
-                    <strong>Antigravity Options</strong>
-                    <div><span>Dock Badge</span><b>ON</b></div>
-                    <div><span>Background Work (Child CPU)</span><b>ON</b></div>
-                    <div><span>Popups &amp; Dialogs</span><b>ON</b></div>
-                    <div><span>Window Title</span><b class="off">OFF</b></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Choreographed Stageshow Cursor -->
-            <div class="ss-cursor" id="ss-cursor" aria-hidden="true">
-              <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-                <path d="M2 2L17 12.2L10.3 13.6L13.6 20.4L10.4 22L7.1 15.1L2 19.2V2Z" fill="#1B1726" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-              </svg>
-              <span class="ss-click-ring" id="ss-click-ring"></span>
-            </div>
-          </div>
-
-          <!-- Interactive Scene Scrubber Pills -->
-          <div class="ss-chapters" id="ss-chapters">
-            <button type="button" class="ss-chap active" data-beat="0">1. Pets &amp; Spotlights</button>
-            <button type="button" class="ss-chap" data-beat="1">2. Care &amp; 10 Games</button>
-            <button type="button" class="ss-chap" data-beat="2">3. macOS Brain</button>
-            <button type="button" class="ss-chap" data-beat="3">4. Focus &amp; Pocket</button>
-            <button type="button" class="ss-chap" data-beat="4">5. Habit Learner</button>
-            <button type="button" class="ss-chap" data-beat="5">6. Per-App Alerts</button>
-          </div>
+        <div class="demo-video-stage">
+          <video
+            class="demo-video"
+            src="assets/demo.mp4?v=12"
+            poster="assets/demo-poster.jpg?v=12"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            aria-label="Real screen recording of PikoPet running on macOS with live desktop companion"
+          ></video>
         </div>
       </div>
     </section>
@@ -861,6 +514,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
