@@ -63,20 +63,59 @@
 
       const latest = releases[0];
       const tag = latest.tag_name || "v1.1.0";
-      const dmgAsset = (latest.assets || []).find((a) => a.name.endsWith(".dmg"));
-      const zipAsset = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
+      const allAssets = releases.flatMap((r) => (r.assets || []).map((a) => ({ ...a, tag: r.tag_name })));
+      const dmgAsset = (latest.assets || []).find((a) => a.name.endsWith(".dmg")) || allAssets.find((a) => a.name.endsWith(".dmg"));
+      const zipAsset = (latest.assets || []).find((a) => a.name.endsWith(".zip") && !/win/i.test(a.name)) || allAssets.find((a) => a.name.endsWith(".zip") && !/win/i.test(a.name));
+      const winExeAsset = allAssets.find((a) => /\.(exe|msi)$/i.test(a.name));
+      const winZipAsset = allAssets.find((a) => /win.*\.zip$/i.test(a.name));
+
+      const isWinVisitor = /Windows/i.test(navigator.userAgent || "");
 
       if (dmgAsset) {
         const mb = (dmgAsset.size / (1024 * 1024)).toFixed(1);
         if (dmgMeta) dmgMeta.textContent = `${dmgAsset.name} · ${mb} MB`;
-        for (const id of ["hero-dmg-btn", "nav-download", "install-dmg-btn"]) {
+        for (const id of ["hero-dmg-btn", "install-dmg-btn"]) {
           const el = document.getElementById(id);
           if (el) el.href = dmgAsset.browser_download_url;
+        }
+        const navDl = document.getElementById("nav-download");
+        if (navDl && (!isWinVisitor || !winExeAsset)) {
+          navDl.href = isWinVisitor ? "#install" : dmgAsset.browser_download_url;
         }
       }
       if (zipAsset) {
         const zipEl = document.getElementById("hero-zip-btn");
         if (zipEl) zipEl.href = zipAsset.browser_download_url;
+      }
+
+      const winMeta = document.getElementById("win-meta");
+      const heroWinBtn = document.getElementById("hero-win-btn");
+      const installWinBtn = document.getElementById("install-win-btn");
+      const installWinCount = document.getElementById("install-win-count");
+      const winZipBtn = document.getElementById("hero-win-zip-btn");
+
+      if (winExeAsset) {
+        const winMb = (winExeAsset.size / (1024 * 1024)).toFixed(1);
+        if (winMeta) winMeta.textContent = `${winExeAsset.name} · ${winMb} MB`;
+        if (heroWinBtn) {
+          heroWinBtn.href = winExeAsset.browser_download_url;
+          heroWinBtn.removeAttribute("data-os-trigger");
+        }
+        if (installWinBtn) {
+          installWinBtn.href = winExeAsset.browser_download_url;
+          installWinBtn.removeAttribute("target");
+        }
+        if (installWinCount) installWinCount.textContent = `${winExeAsset.tag || tag} · Windows 10/11`;
+        const navDl = document.getElementById("nav-download");
+        if (navDl && isWinVisitor) navDl.href = winExeAsset.browser_download_url;
+      } else if (installWinCount) {
+        installWinCount.textContent = "Windows 10/11 · Coming soon";
+      }
+
+      if (winZipAsset && winZipBtn) {
+        winZipBtn.href = winZipAsset.browser_download_url;
+        winZipBtn.textContent = "Windows .zip";
+        winZipBtn.removeAttribute("target");
       }
 
       const formatted = totalDownloads.toLocaleString("en-US");
@@ -568,8 +607,42 @@
     requestAnimationFrame(animationLoop);
   }
 
+  function initOSTabs() {
+    const tabs = document.querySelectorAll(".os-tab");
+    const macPanel = document.getElementById("install-panel-macos");
+    const winPanel = document.getElementById("install-panel-windows");
+    if (!tabs.length || !macPanel || !winPanel) return;
+
+    function selectOS(os) {
+      tabs.forEach((btn) => {
+        const active = btn.dataset.os === os;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      macPanel.classList.toggle("hidden", os !== "macos");
+      winPanel.classList.toggle("hidden", os !== "windows");
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => selectOS(btn.dataset.os));
+    });
+
+    document.querySelectorAll("[data-os-trigger]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (el.getAttribute("href") === "#install") {
+          selectOS(el.dataset.osTrigger);
+        }
+      });
+    });
+
+    if (/Windows/i.test(navigator.userAgent || "")) {
+      selectOS("windows");
+    }
+  }
+
   // Boot
   loadReleaseStats();
+  initOSTabs();
   initHeroStage();
   initSpotlightPets();
   initRosterModal();

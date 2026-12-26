@@ -2,16 +2,17 @@
   <img src="AppIcon.png" width="76" alt="PikoPet Icon" />
 </p>
 
-# PikoPet (macOS)
+# PikoPet (macOS & Windows)
 
-A lightweight native 8-bit desktop companion for macOS that quietly watches background work across all your apps — and celebrates with pixel RPG speech bubbles when builds, downloads, exports, or AI tasks finish.
+A lightweight native 8-bit desktop companion for macOS and Windows that quietly watches background work across all your apps — and celebrates with pixel RPG speech bubbles when builds, downloads, exports, or AI tasks finish.
 
 [![Downloads](https://img.shields.io/github/downloads/outlawcode/pikopet/total?style=flat-square&color=E88B38&label=Downloads)](https://github.com/outlawcode/pikopet/releases)
 [![Latest Release](https://img.shields.io/github/v/release/outlawcode/pikopet?style=flat-square&color=222428&label=Version)](https://github.com/outlawcode/pikopet/releases/latest)
-![Platform](https://img.shields.io/badge/macOS-14%2B-595C63?style=flat-square&logo=apple&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-14%2B-595C63?style=flat-square&logo=apple&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=flat-square)
 ![Companions](https://img.shields.io/badge/Companions-45%20Pixel%20Pets-4BB556?style=flat-square)
 
-**[Visit Landing Page](https://outlawcode.github.io/pikopet/)** · **[Download PikoPet v1.1.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.dmg)** · **[Direct Archive (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.zip)** — Native macOS 14+ app
+**[Visit Landing Page](https://outlawcode.github.io/pikopet/)** · **[macOS v1.1.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.dmg)** · **[macOS (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.zip)** · **[Windows (.exe — Releases)](https://github.com/outlawcode/pikopet/releases)**
 
 ![PikoPet Preview](PikoPet-Preview.png)
 

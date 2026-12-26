@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PikoPet — 8-Bit macOS Desktop Companion &amp; Local Assistant</title>
-  <meta name="description" content="45 hand-crafted 8-bit pixel pets for macOS that live beside your Dock — with macOS on-device Brain, drag-and-drop Pet Pocket, Habit Learner, Pomodoro Focus, 10 mini-games, and 180 silly antics." />
-  <meta property="og:title" content="PikoPet — 8-Bit macOS Desktop Companion &amp; Local Assistant" />
-  <meta property="og:description" content="45 animated pixel pets for macOS with built-in macOS Brain (8 live tools), Pet Pocket file drop, Habit Learner, Pomodoro, and 180 hilarious idle quirks." />
+  <title>PikoPet — 8-Bit Desktop Companion &amp; Local Assistant (macOS &amp; Windows)</title>
+  <meta name="description" content="45 hand-crafted 8-bit pixel pets for macOS and Windows — with on-device Brain, drag-and-drop Pet Pocket, Habit Learner, Pomodoro Focus, 10 mini-games, and 180 silly antics." />
+  <meta property="og:title" content="PikoPet — 8-Bit Desktop Companion &amp; Local Assistant (macOS &amp; Windows)" />
+  <meta property="og:description" content="45 animated pixel pets for macOS &amp; Windows with built-in local Brain (8 live tools), Pet Pocket file drop, Habit Learner, Pomodoro, and 180 hilarious idle quirks." />
   <meta property="og:image" content="assets/shots/shot_main.png" />
   <link rel="icon" type="image/png" href="assets/AppIcon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <main>
@@ -50,13 +50,13 @@
         <div class="hero-copy">
           <p class="hero-kicker">
             <img src="assets/props/nav_brain.png" alt="" class="px-icon" />
-            <span>100% Local on macOS · Zero Cloud · Free</span>
+            <span>100% Local · macOS &amp; Windows · Zero Cloud · Free</span>
           </p>
 
-          <h1>A tiny 8-bit buddy that lives beside your Dock — and actually helps you work.</h1>
+          <h1>A tiny 8-bit buddy that lives beside your Dock or Taskbar — and actually helps you work.</h1>
 
           <p class="hero-lead">
-            Watches background builds &amp; Dock badges, chats using macOS’s built-in on-device Brain with <strong>8 real tools</strong>, catches dropped files in its pixel backpack, learns your daily habits, and keeps you smiling with <strong>180 ridiculous idle antics</strong>.
+            Watches background builds &amp; app badges, chats using a built-in on-device Brain with <strong>8 real tools</strong>, catches dropped files in its pixel backpack, learns your daily habits, and keeps you smiling with <strong>180 ridiculous idle antics</strong>.
           </p>
 
           <div class="cta-row">
@@ -68,8 +68,22 @@
               </span>
             </a>
 
+            <a class="btn btn-pixel btn-pixel-win btn-pixel-lg" id="hero-win-btn" href="#install" data-os-trigger="windows">
+              <img src="assets/props/nav_activity.png" alt="" class="px-icon-md" />
+              <span class="btn-stack">
+                <strong>Download for Windows</strong>
+                <small id="win-meta">Windows 10/11 · Coming soon</small>
+              </span>
+            </a>
+          </div>
+
+          <div class="alt-dl-row">
             <a class="zip-link" id="hero-zip-btn" href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.zip">
-              or direct .zip
+              macOS .zip
+            </a>
+            <span class="stat-dot" aria-hidden="true">·</span>
+            <a class="zip-link" id="hero-win-zip-btn" href="https://github.com/outlawcode/pikopet/releases" target="_blank" rel="noopener">
+              All releases
             </a>
           </div>
 
@@ -322,20 +336,26 @@
       <div class="brick-cluster brick-center-r"></div>
     </div>
 
-    <!-- Installation Guide + Gatekeeper -->
+    <!-- Installation Guide + Gatekeeper / SmartScreen (macOS & Windows) -->
     <section class="section section-open-warm" id="install">
       <div class="container">
-        <div class="section-head">
-          <h2>Install in 15 seconds.</h2>
-          <p class="section-sub">Tiny 3.5 MB native download for macOS 14+ with built-in automatic updates.</p>
+        <div class="section-head section-head-row">
+          <div>
+            <h2>Install in 15 seconds.</h2>
+            <p class="section-sub">Lightweight native downloads for macOS 14+ and Windows 10/11 with built-in automatic updates.</p>
+          </div>
+          <div class="os-tabs" role="tablist" aria-label="Operating System">
+            <button type="button" class="os-tab active" data-os="macos" role="tab" aria-selected="true">macOS</button>
+            <button type="button" class="os-tab" data-os="windows" role="tab" aria-selected="false">Windows</button>
+          </div>
         </div>
 
         <div class="install-grid">
-          <div class="install-steps">
+          <div class="install-steps" id="install-panel-macos">
             <div class="step-item">
               <span class="step-num">1</span>
               <div>
-                <h3>Download PikoPet</h3>
+                <h3>Download PikoPet for macOS</h3>
                 <p>Apple Silicon &amp; macOS 14+ (macOS 26+ unlocks built-in on-device Brain automatically).</p>
                 <div class="step-actions">
                   <a class="btn btn-pixel btn-pixel-sm" id="install-dmg-btn" href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.dmg">
@@ -384,8 +404,53 @@
             </details>
           </div>
 
+          <div class="install-steps hidden" id="install-panel-windows">
+            <div class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Download PikoPet for Windows</h3>
+                <p>Windows 10 &amp; 11 (x64 &amp; ARM64) — includes all 45 pixel pets, Pet Pocket OCR, Habit Learner, and local Brain support.</p>
+                <div class="step-actions">
+                  <a class="btn btn-pixel btn-pixel-win btn-pixel-sm" id="install-win-btn" href="https://github.com/outlawcode/pikopet/releases" target="_blank" rel="noopener">
+                    Download .exe
+                  </a>
+                  <span class="pill-mono" id="install-win-count">Windows build · Coming soon</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Run the Pixel Installer</h3>
+                <p>Open <code>PikoPet-Setup.exe</code> and follow the quick wizard. Your pet starts automatically right beside your Windows Taskbar.</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <h3>First launch (Windows SmartScreen)</h3>
+                <p>Because PikoPet is a free unsigned indie app, Windows Defender SmartScreen may prompt once. Click <strong>More info</strong> → <strong>Run anyway</strong> to launch.</p>
+              </div>
+            </div>
+
+            <details class="hook-box">
+              <summary>
+                <img src="assets/props/work_terminal.png" alt="" class="px-icon" />
+                <span>PowerShell &amp; Script Hooks (optional · port 47892)</span>
+              </summary>
+              <div class="hook-body">
+                <div class="code-line">
+                  <code id="ps-cmd">Invoke-RestMethod -Method Post -Uri http://127.0.0.1:47892/notify -Body '{"title":"Build finished","app":"PowerShell"}'</code>
+                  <button type="button" class="copy-btn" data-copy="ps-cmd">Copy</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
           <div class="install-visual">
-            <img src="assets/shots/shot_dmg.png" alt="PikoPet cloud-themed macOS DMG installer" class="dmg-img" />
+            <img src="assets/shots/shot_dmg.png" alt="PikoPet cloud-themed pixel installer" class="dmg-img" />
             <div class="dmg-meta-bar">
               <span>SHA-256 verified auto-updates</span>
               <a href="https://github.com/outlawcode/pikopet/releases" target="_blank" rel="noopener">All Releases →</a>
@@ -514,6 +579,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
