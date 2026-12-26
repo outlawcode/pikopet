@@ -3,12 +3,48 @@
   const FALLBACK_DMG = "https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg";
   const FALLBACK_ZIP = "https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.zip";
 
-  // 1. Live GitHub Releases Download Counter & Latest Asset Wiring
+  // Spritesheet layout: 6 columns (frames 0..5) x 13 rows (32x32 each)
+  // 0:idle, 1:sleeping, 2:walking, 3:watching, 4:alertJump, 5:urgent, 6:happy, 7:eating, 8:dangle, 9..12:quirk1..4
+  const spriteCache = new Map();
+
+  function loadSpriteSheet(petID) {
+    if (spriteCache.has(petID)) return spriteCache.get(petID);
+    const img = new Image();
+    img.src = `assets/sprites/${petID}.png`;
+    spriteCache.set(petID, img);
+    return img;
+  }
+
+  function drawSpriteFrame(ctx, img, row, frame, size, flipX = false) {
+    ctx.clearRect(0, 0, size, size);
+    if (!img || !img.complete || !img.naturalWidth) return;
+    ctx.imageSmoothingEnabled = false;
+    const sx = (frame % 6) * 32;
+    const sy = row * 32;
+    ctx.save();
+    if (flipX) {
+      ctx.translate(size, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(img, sx, sy, 32, 32, 0, 0, size, size);
+    ctx.restore();
+  }
+
+  // ========================================================================
+  // 1. Live GitHub Releases Download Counter & Auto-Synced Changelog
+  // ========================================================================
+  function escapeHTML(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   async function loadReleaseStats() {
     const dlText = document.getElementById("download-count-text");
     const installCount = document.getElementById("install-dl-count");
     const dmgMeta = document.getElementById("dmg-meta");
-    const navVer = document.getElementById("nav-version");
 
     try {
       const res = await fetch(`https://api.github.com/repos/${REPO}/releases`, {
@@ -27,8 +63,6 @@
 
       const latest = releases[0];
       const tag = latest.tag_name || "v1.0.0";
-      if (navVer) navVer.textContent = tag;
-
       const dmgAsset = (latest.assets || []).find((a) => a.name.endsWith(".dmg"));
       const zipAsset = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
 
@@ -52,9 +86,7 @@
 
       renderLiveChangelog(releases);
     } catch {
-      if (dlText) {
-        dlText.innerHTML = `<img src="https://img.shields.io/github/downloads/${REPO}/total?style=flat-square&color=E88B38&label=Downloads" alt="Total downloads" style="height:18px;border-radius:3px;" />`;
-      }
+      if (dlText) dlText.textContent = "macOS 14+ · Free";
       if (installCount) installCount.textContent = "v1.0.0 · macOS 14+";
       for (const id of ["hero-dmg-btn", "nav-download", "install-dmg-btn"]) {
         const el = document.getElementById(id);
@@ -65,19 +97,11 @@
     }
   }
 
-  function escapeHTML(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function renderLiveChangelog(releases) {
     const container = document.getElementById("changelog-list");
     if (!container || !Array.isArray(releases) || releases.length <= 1) return;
 
-    const entries = releases.slice(0, 5).map((rel) => {
+    container.innerHTML = releases.slice(0, 5).map((rel) => {
       const ver = escapeHTML(rel.tag_name || "v1.0.0");
       const dateStr = rel.published_at
         ? new Date(rel.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
@@ -86,15 +110,12 @@
         .split("\n")
         .map((l) => l.trim())
         .filter((l) => l.startsWith("- ") || l.startsWith("* "))
-        .slice(0, 5);
+        .slice(0, 6);
 
       const bullets = rawLines.length
         ? rawLines
             .map((line) => {
-              const cleaned = escapeHTML(line.replace(/^[-*]\s+/, "")).replace(
-                /\*\*(.+?)\*\*/g,
-                "<strong>$1</strong>"
-              );
+              const cleaned = escapeHTML(line.replace(/^[-*]\s+/, "")).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
               return `<li>${cleaned}</li>`;
             })
             .join("")
@@ -108,13 +129,13 @@
           </div>
           <ul class="changelog-bullets">${bullets}</ul>
         </article>`;
-    });
-
-    container.innerHTML = entries.join("");
+    }).join("");
   }
 
-  // 2. Interactive Animated Pixel Pet Hero Stage (5 compact iconic pets in 1 clean row!)
-  const FEATURED_PETS = [
+  // ========================================================================
+  // 2. Hero Interactive BIG 144px Pet Stage
+  // ========================================================================
+  const HERO_PETS = [
     { id: "corgi", name: "Corgi" },
     { id: "mochi", name: "Mochi" },
     { id: "kero", name: "Kero" },
@@ -122,631 +143,364 @@
     { id: "finn", name: "Finn" },
   ];
 
-  const MODE_CONFIG = {
-    idle:   { row: 0, fps: 4.5, status: "Idle" },
-    alert:  { row: 4, fps: 9.0, status: "Task Done!" },
-    music:  { row: 0, fps: 5.5, status: "Music" },
-    coding: { row: 0, fps: 6.5, status: "Typing" },
-    quirk:  { row: 9, fps: 5.5, status: "Silly Quirk" },
-  };
+  const heroCanvas = document.getElementById("hero-pet-canvas");
+  const heroCtx = heroCanvas ? heroCanvas.getContext("2d") : null;
+  let heroPetID = "corgi";
+  let heroMode = "brain";
+  let heroQuirkCycle = 0;
 
-  let activePetID = "corgi";
-  let activeMode = "idle";
-  let currentSheet = new Image();
-  let frameIndex = 0;
-  let lastFrameTime = 0;
-
-  const canvas = document.getElementById("hero-pet-canvas");
-  const ctx = canvas ? canvas.getContext("2d") : null;
-  const stageStatus = document.getElementById("stage-status");
-  const demoBubble = document.getElementById("demo-bubble");
-  const stageSpeaker = document.getElementById("stage-speaker");
-  const stageHeadphones = document.getElementById("stage-headphones");
-  const stageLaptop = document.getElementById("stage-laptop");
-
-  function loadHeroPet(petID) {
-    activePetID = petID;
-    const img = new Image();
-    img.src = `assets/sprites/${petID}.png`;
-    img.onload = () => {
-      currentSheet = img;
-    };
-    document.querySelectorAll(".pet-dot-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.pet === petID);
-    });
-  }
-
-  function setHeroMode(mode) {
-    activeMode = mode;
-    frameIndex = 0;
-    const cfg = MODE_CONFIG[mode] || MODE_CONFIG.idle;
-    if (stageStatus) stageStatus.textContent = cfg.status;
-
-    document.querySelectorAll(".chip-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.demo === mode);
+  function applyHeroMode(mode) {
+    heroMode = mode;
+    document.querySelectorAll(".stage-btn-group .chip-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.demo === mode);
     });
 
-    if (demoBubble) demoBubble.classList.toggle("hidden", mode !== "alert");
-    if (stageSpeaker) stageSpeaker.classList.toggle("hidden", mode !== "music");
-    if (stageHeadphones) stageHeadphones.classList.toggle("hidden", mode !== "music");
-    if (stageLaptop) stageLaptop.classList.toggle("hidden", mode !== "coding");
-  }
+    const bubble = document.getElementById("demo-bubble");
+    const appLabel = document.getElementById("demo-bubble-app");
+    const titleLabel = document.getElementById("demo-bubble-title");
+    const dot = document.getElementById("demo-bubble-dot");
+    const hp = document.getElementById("stage-headphones");
+    const spk = document.getElementById("stage-speaker");
+    const laptop = document.getElementById("stage-laptop");
+    const pocket = document.getElementById("stage-pocket-catch");
 
-  function renderPetLoop(ts) {
-    if (ctx && currentSheet.complete && currentSheet.naturalWidth >= 192) {
-      const cfg = MODE_CONFIG[activeMode] || MODE_CONFIG.idle;
-      const interval = 1000 / cfg.fps;
-      if (ts - lastFrameTime >= interval) {
-        lastFrameTime = ts;
-        frameIndex = (frameIndex + 1) % 6;
-      }
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const sx = frameIndex * 32;
-      const sy = cfg.row * 32;
-      ctx.drawImage(currentSheet, sx, sy, 32, 32, 0, 0, 128, 128);
+    hp?.classList.add("hidden");
+    spk?.classList.add("hidden");
+    laptop?.classList.add("hidden");
+    pocket?.classList.add("hidden");
+    bubble?.classList.add("hidden");
+
+    if (mode === "brain") {
+      bubble?.classList.remove("hidden");
+      if (dot) dot.style.background = "#4ec45a";
+      if (appLabel) appLabel.textContent = "macOS Brain · Tool Called";
+      if (titleLabel) titleLabel.textContent = "Started 25m Focus & added 2 to-dos!";
+    } else if (mode === "pocket") {
+      pocket?.classList.remove("hidden");
+    } else if (mode === "alert") {
+      bubble?.classList.remove("hidden");
+      if (dot) dot.style.background = "#ef5350";
+      if (appLabel) appLabel.textContent = "Terminal · 42s";
+      if (titleLabel) titleLabel.textContent = "Build succeeded · 0 errors";
+    } else if (mode === "music") {
+      hp?.classList.remove("hidden");
+      spk?.classList.remove("hidden");
+    } else if (mode === "coding") {
+      laptop?.classList.remove("hidden");
+    } else if (mode === "quirk") {
+      heroQuirkCycle = (heroQuirkCycle + 1) % 4;
     }
-    requestAnimationFrame(renderPetLoop);
   }
 
   function initHeroStage() {
     const switcher = document.getElementById("stage-pet-switcher");
     if (switcher) {
-      switcher.innerHTML = FEATURED_PETS.map(
-        (p) => `
-          <button type="button" class="pet-dot-btn ${p.id === activePetID ? "active" : ""}" data-pet="${p.id}">
-            <img src="assets/pets/${p.id}.png" alt="" class="px-art" />
-            <span>${p.name}</span>
-          </button>`
-      ).join("");
+      switcher.innerHTML = HERO_PETS.map((p) => `
+        <button type="button" class="pet-mini-btn ${p.id === heroPetID ? "active" : ""}" data-hero-pet="${p.id}">
+          <img src="assets/pets/${p.id}.png" alt="${p.name}" class="px-art" />
+          <span>${p.name}</span>
+        </button>
+      `).join("");
+
       switcher.addEventListener("click", (e) => {
-        const btn = e.target.closest(".pet-dot-btn");
-        if (btn) loadHeroPet(btn.dataset.pet);
+        const btn = e.target.closest("[data-hero-pet]");
+        if (!btn) return;
+        heroPetID = btn.dataset.heroPet;
+        loadSpriteSheet(heroPetID);
+        switcher.querySelectorAll(".pet-mini-btn").forEach((b) => b.classList.toggle("active", b === btn));
       });
     }
 
-    document.querySelectorAll(".chip-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setHeroMode(btn.dataset.demo));
+    document.querySelectorAll(".stage-btn-group .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyHeroMode(btn.dataset.demo));
     });
 
-    const closeBtn = document.getElementById("demo-bubble-close");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => setHeroMode("idle"));
-    }
+    document.getElementById("demo-bubble-close")?.addEventListener("click", () => {
+      document.getElementById("demo-bubble")?.classList.add("hidden");
+    });
 
-    loadHeroPet("corgi");
-    setHeroMode("alert");
-    requestAnimationFrame(renderPetLoop);
+    heroCanvas?.addEventListener("click", () => {
+      applyHeroMode("quirk");
+    });
+
+    HERO_PETS.forEach((p) => loadSpriteSheet(p.id));
+    applyHeroMode("brain");
   }
 
-  // 3. Real Screenshots Tabs + Stageshow Animated Walkthrough Toggle + Lightbox
-  const SHOTS = {
-    main: {
-      src: "assets/shots/shot_main.png",
-      alt: "PikoPet Spotlight Pet Selector window on macOS",
-      caption: "Spotlight Carousel with 45 companions, 10 custom 8-bit action controls, and instant custom renaming.",
+  // ========================================================================
+  // 3. BIG FUNNY ANIMATED SPOTLIGHT PETS (6 Iconic Pets · Live Modes!)
+  // ========================================================================
+  const SPOTLIGHT_PETS = [
+    {
+      id: "corgi",
+      name: "Corgi",
+      species: "Pembroke Corgi",
+      modes: [
+        { label: "Booty Wiggle", row: 9, caption: "Turns around and wiggles its fluffy corgi loaf butt." },
+        { label: "Sploot Loaf", row: 10, caption: "Flattens out into a cozy toasted bread sploot." },
+        { label: "Nom Bone", row: 7, caption: "Happily chomping a crispy dog bone." },
+        { label: "Nap", row: 1, caption: "Snoozes beside your Dock with floating Zzzs." },
+      ],
     },
-    quirks: {
-      src: "assets/shots/shot_quirks.png",
-      alt: "PikoPet 180 silly idle quirks showcase",
-      caption: "Every single pet rotates through 4 unique species-specific idle antics between tasks.",
+    {
+      id: "pingu",
+      name: "Pingu",
+      species: "Emperor Penguin",
+      modes: [
+        { label: "Ice Fishing", row: 9, caption: "Sits by a tiny ice hole casting a pixel fishing rod." },
+        { label: "Belly Slide", row: 10, caption: "Zooms across the snow on its round penguin belly." },
+        { label: "Nom Fish", row: 7, caption: "Gulping down a fresh chilled salmon." },
+        { label: "Alert!", row: 4, caption: "Flaps wildly when your background build finishes." },
+      ],
     },
-  };
+    {
+      id: "kero",
+      name: "Kero",
+      species: "Tree Frog",
+      modes: [
+        { label: "Tongue Zap", row: 9, caption: "Fires its pink tongue at buzzing desktop flies." },
+        { label: "Croak Puff", row: 10, caption: "Puffs up its cheeks croaking cheerful 8-bit notes." },
+        { label: "Bug Snack", row: 7, caption: "Snapping up juicy crickets & dragonflies." },
+        { label: "Happy Hop", row: 6, caption: "Bouncing with rosy cheeks when a task clears." },
+      ],
+    },
+    {
+      id: "finn",
+      name: "Finn",
+      species: "Baby Shark",
+      modes: [
+        { label: "Fin Cruise", row: 9, caption: "Prowls through pixel waves with a tiny dorsal fin." },
+        { label: "Chomp Splash", row: 10, caption: "Snaps friendly shark teeth splashing ocean foam." },
+        { label: "Sushi Feast", row: 7, caption: "Chomping tuna rolls & pixel sashimi." },
+        { label: "Sleep", row: 1, caption: "Floats peacefully with tiny ocean bubbles." },
+      ],
+    },
+    {
+      id: "giraffe",
+      name: "Gigi",
+      species: "Mini Giraffe",
+      modes: [
+        { label: "Periscope Neck", row: 9, caption: "Stretches its spotted neck tall to spy on finished windows." },
+        { label: "Purple Blep", row: 10, caption: "Sticks out a hilariously long purple giraffe tongue." },
+        { label: "Acacia Munch", row: 7, caption: "Nibbling fresh green treetop leaves." },
+        { label: "Zoomies", row: 2, caption: "Prancing side-to-side across your Dock." },
+      ],
+    },
+    {
+      id: "draco",
+      name: "Draco",
+      species: "Pocket Dragon",
+      modes: [
+        { label: "Fire Breath", row: 9, caption: "Puffs a cozy mini fireball to roast snacks." },
+        { label: "Wing Flap", row: 10, caption: "Hovers proudly flapping tiny emerald dragon wings." },
+        { label: "Spicy Snack", row: 7, caption: "Crunching fire-roasted jalapeño peppers." },
+        { label: "Alert!", row: 4, caption: "Leaps sky-high whenever an urgent alert hits." },
+      ],
+    },
+  ];
 
-  function initScreenshots() {
-    const stageshowPanel = document.getElementById("stageshow-panel");
-    const staticPanel = document.getElementById("static-shot-panel");
-    const imgEl = document.getElementById("active-shot-img");
-    const capEl = document.getElementById("active-shot-caption");
-    const zoomBtn = document.getElementById("zoom-shot-btn");
+  const spotlightInstances = [];
+
+  function initSpotlightPets() {
+    const grid = document.getElementById("spotlight-grid");
+    if (!grid) return;
+
+    grid.innerHTML = SPOTLIGHT_PETS.map((pet, idx) => `
+      <article class="spot-pet" data-spot-idx="${idx}">
+        <div class="spot-stage" title="Click ${pet.name} to cycle antics!">
+          <canvas class="spot-canvas" width="128" height="128" id="spot-canvas-${pet.id}"></canvas>
+          <div class="spot-shadow" aria-hidden="true"></div>
+          <div class="spot-grass-strip" aria-hidden="true"></div>
+          <div class="spot-brick-strip" aria-hidden="true"></div>
+        </div>
+        <div class="spot-meta">
+          <div class="spot-title-row">
+            <span class="spot-name">${pet.name}</span>
+            <span class="spot-species">· ${pet.species}</span>
+          </div>
+          <p class="spot-action-caption" id="spot-cap-${pet.id}">${pet.modes[0].caption}</p>
+          <div class="spot-modes">
+            ${pet.modes.map((m, mi) => `
+              <button type="button" class="mode-pill ${mi === 0 ? "active" : ""}" data-spot-idx="${idx}" data-mode-idx="${mi}">${m.label}</button>
+            `).join("")}
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    SPOTLIGHT_PETS.forEach((pet, idx) => {
+      const canvas = document.getElementById(`spot-canvas-${pet.id}`);
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      loadSpriteSheet(pet.id);
+      spotlightInstances.push({
+        pet,
+        ctx,
+        modeIdx: 0,
+        frameOffset: idx * 2,
+      });
+    });
+
+    grid.addEventListener("click", (e) => {
+      const pill = e.target.closest(".mode-pill");
+      if (pill) {
+        const sIdx = Number(pill.dataset.spotIdx);
+        const mIdx = Number(pill.dataset.modeIdx);
+        setSpotlightMode(sIdx, mIdx);
+        return;
+      }
+      const stage = e.target.closest(".spot-stage");
+      if (stage) {
+        const card = stage.closest("[data-spot-idx]");
+        if (!card) return;
+        const sIdx = Number(card.dataset.spotIdx);
+        const inst = spotlightInstances[sIdx];
+        setSpotlightMode(sIdx, (inst.modeIdx + 1) % inst.pet.modes.length);
+      }
+    });
+  }
+
+  function setSpotlightMode(spotIdx, modeIdx) {
+    const inst = spotlightInstances[spotIdx];
+    if (!inst) return;
+    inst.modeIdx = modeIdx;
+    const mode = inst.pet.modes[modeIdx];
+    const cap = document.getElementById(`spot-cap-${inst.pet.id}`);
+    if (cap) cap.textContent = mode.caption;
+    const card = document.querySelector(`[data-spot-idx="${spotIdx}"]`);
+    card?.querySelectorAll(".mode-pill").forEach((b, i) => b.classList.toggle("active", i === modeIdx));
+  }
+
+  // ========================================================================
+  // 4. Full 45-Pet Roster Modal (Opened via "View All 45 Pets →")
+  // ========================================================================
+  let allRoster = [];
+  let selectedRosterPet = null;
+  let rosterPreviewRow = 9;
+  const rosterCanvas = document.getElementById("roster-detail-canvas");
+  const rosterCtx = rosterCanvas ? rosterCanvas.getContext("2d") : null;
+  const rosterModal = document.getElementById("roster-modal");
+
+  async function initRosterModal() {
+    try {
+      const res = await fetch("assets/roster.json");
+      allRoster = await res.json();
+    } catch {
+      allRoster = [];
+    }
+
+    const openBtn = document.getElementById("open-roster-btn");
+    const closeBtn = document.getElementById("roster-close");
+    const searchInput = document.getElementById("roster-search");
+    const randomBtn = document.getElementById("roster-random");
+
+    openBtn?.addEventListener("click", () => {
+      rosterModal?.classList.remove("hidden");
+      if (!selectedRosterPet && allRoster.length) {
+        const corgi = allRoster.find((p) => p.id === "corgi") || allRoster[0];
+        selectRosterPet(corgi);
+      }
+      renderRosterGrid(searchInput?.value || "");
+    });
+
+    closeBtn?.addEventListener("click", () => rosterModal?.classList.add("hidden"));
+    rosterModal?.addEventListener("click", (e) => {
+      if (e.target === rosterModal) rosterModal.classList.add("hidden");
+    });
+
+    searchInput?.addEventListener("input", () => renderRosterGrid(searchInput.value));
+    randomBtn?.addEventListener("click", () => {
+      if (!allRoster.length) return;
+      const pick = allRoster[Math.floor(Math.random() * allRoster.length)];
+      selectRosterPet(pick);
+      renderRosterGrid(searchInput?.value || "");
+    });
+
+    document.getElementById("roster-mode-pills")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-row]");
+      if (!btn) return;
+      rosterPreviewRow = Number(btn.dataset.row);
+      document.querySelectorAll("#roster-mode-pills .mode-pill").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+  }
+
+  function selectRosterPet(pet) {
+    selectedRosterPet = pet;
+    loadSpriteSheet(pet.id);
+    const n = document.getElementById("detail-name");
+    const s = document.getElementById("detail-species");
+    const t = document.getElementById("detail-tagline");
+    if (n) n.textContent = pet.name;
+    if (s) s.textContent = pet.species;
+    if (t) t.textContent = pet.tagline;
+  }
+
+  function renderRosterGrid(query) {
+    const grid = document.getElementById("roster-grid");
+    if (!grid) return;
+    const q = query.trim().toLowerCase();
+    const list = q
+      ? allRoster.filter((p) => p.name.toLowerCase().includes(q) || p.species.toLowerCase().includes(q))
+      : allRoster;
+
+    grid.innerHTML = list.map((p) => `
+      <button type="button" class="roster-pet-btn ${selectedRosterPet?.id === p.id ? "active" : ""}" data-pet-id="${p.id}">
+        <img src="assets/pets/${p.id}.png" alt="${escapeHTML(p.name)}" class="px-art" loading="lazy" />
+        <span>${escapeHTML(p.name)}</span>
+      </button>
+    `).join("");
+
+    grid.querySelectorAll("[data-pet-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pet = allRoster.find((x) => x.id === btn.dataset.petId);
+        if (!pet) return;
+        selectRosterPet(pet);
+        grid.querySelectorAll(".roster-pet-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+  }
+
+  // ========================================================================
+  // 5. Screenshot Switcher, Copy Buttons & Lightbox
+  // ========================================================================
+  function initUIControls() {
+    const shotImg = document.getElementById("active-shot-img");
+    const shotCap = document.getElementById("active-shot-caption");
     const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxClose = document.getElementById("lightbox-close");
-
-    function openLightbox() {
-      if (!lightbox || !lightboxImg || !imgEl) return;
-      lightboxImg.src = imgEl.src;
-      lightboxImg.alt = imgEl.alt;
-      lightbox.classList.remove("hidden");
-    }
-
-    function closeLightbox() {
-      if (lightbox) lightbox.classList.add("hidden");
-    }
+    const lbImg = document.getElementById("lightbox-img");
 
     document.querySelectorAll(".shot-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        const key = tab.dataset.shot;
-        document.querySelectorAll(".shot-tab").forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-
-        if (key === "walkthrough") {
-          if (stageshowPanel) stageshowPanel.classList.remove("hidden");
-          if (staticPanel) staticPanel.classList.add("hidden");
-          return;
-        }
-
-        const data = SHOTS[key];
-        if (!data) return;
-        if (stageshowPanel) stageshowPanel.classList.add("hidden");
-        if (staticPanel) staticPanel.classList.remove("hidden");
-        if (imgEl) {
-          imgEl.src = data.src;
-          imgEl.alt = data.alt;
-        }
-        if (capEl) capEl.textContent = data.caption;
+        document.querySelectorAll(".shot-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        if (shotImg) shotImg.src = tab.dataset.shot;
+        if (shotCap) shotCap.textContent = tab.dataset.caption;
       });
     });
 
-    if (imgEl) imgEl.addEventListener("click", openLightbox);
-    if (zoomBtn) zoomBtn.addEventListener("click", openLightbox);
-    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-    if (lightbox) {
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-    }
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
-    });
-  }
-
-  // 3.5 STAGESHOW 5-Beat Choreographed Cursor Walkthrough (Measured Targets, Zero Hardcoded Coords!)
-  function initStageshowDemo() {
-    const viewport = document.getElementById("ss-viewport");
-    if (!viewport) return;
-
-    const sheets = { corgi: new Image(), finn: new Image() };
-    sheets.corgi.src = "assets/sprites/corgi.png";
-    sheets.finn.src = "assets/sprites/finn.png";
-
-    const mainCanvas = document.getElementById("ss-main-canvas");
-    const mirrorCanvas = document.getElementById("ss-mirror-canvas");
-    const satCanvas = document.getElementById("ss-sat-canvas");
-    const mainCtx = mainCanvas ? mainCanvas.getContext("2d") : null;
-    const mirrorCtx = mirrorCanvas ? mirrorCanvas.getContext("2d") : null;
-    const satCtx = satCanvas ? satCanvas.getContext("2d") : null;
-
-    const cursorEl = document.getElementById("ss-cursor");
-    const ringEl = document.getElementById("ss-click-ring");
-    const toggleBtn = document.getElementById("ss-toggle-play");
-    const replayBtn = document.getElementById("ss-replay");
-
-    const state = {
-      pet: "corgi",
-      page: "pets",
-      row: 0,
-      tryingBeanie: false,
-      wearingBeanie: false,
-      stars: 54,
-      beat: 0,
-      playing: true,
-      runToken: 0,
+    const openZoom = () => {
+      if (!shotImg || !lbImg || !lightbox) return;
+      lbImg.src = shotImg.src;
+      lightbox.classList.remove("hidden");
     };
-
-    // Real 6-frame sprite loop for Spotlight, Mirror & Desktop Satellite!
-    let ssFrame = 0;
-    let ssLastTs = 0;
-    function renderStageshowSprites(ts) {
-      const fps = state.row === 9 ? 5.2 : state.row === 6 ? 8.2 : 4.5;
-      if (ts - ssLastTs >= 1000 / fps) {
-        ssLastTs = ts;
-        ssFrame = (ssFrame + 1) % 6;
-      }
-      const img = sheets[state.pet];
-      if (img && img.complete && img.naturalWidth >= 192) {
-        const sx = ssFrame * 32;
-        const sy = state.row * 32;
-        if (mainCtx) {
-          mainCtx.imageSmoothingEnabled = false;
-          mainCtx.clearRect(0, 0, 116, 116);
-          mainCtx.drawImage(img, sx, sy, 32, 32, 0, 0, 116, 116);
-        }
-        if (mirrorCtx) {
-          const mirrorRow = state.tryingBeanie || state.wearingBeanie ? 6 : 0;
-          mirrorCtx.imageSmoothingEnabled = false;
-          mirrorCtx.clearRect(0, 0, 92, 92);
-          mirrorCtx.drawImage(img, sx, mirrorRow * 32, 32, 32, 0, 0, 92, 92);
-        }
-        if (satCtx) {
-          const satRow = state.wearingBeanie ? 6 : state.row;
-          satCtx.imageSmoothingEnabled = false;
-          satCtx.clearRect(0, 0, 96, 96);
-          satCtx.drawImage(img, sx, satRow * 32, 32, 32, 0, 0, 96, 96);
-        }
-      }
-      requestAnimationFrame(renderStageshowSprites);
-    }
-
-    function syncUI() {
-      const isFinn = state.pet === "finn";
-      const petName = isFinn ? "Finn" : "Corgi";
-      const species = isFinn ? "Friendly Shark" : "Pembroke Corgi";
-
-      // Sidebar nav highlight & page crossfade (chrome stays steady!)
-      document.getElementById("ss-nav-pets")?.classList.toggle("active", state.page === "pets");
-      document.getElementById("ss-nav-care")?.classList.toggle("active", state.page === "care");
-      document.getElementById("ss-page-pets")?.classList.toggle("active", state.page === "pets");
-      document.getElementById("ss-page-care")?.classList.toggle("active", state.page === "care");
-
-      // Sidebar summary footer
-      const sbImg = document.getElementById("ss-sb-pet-img");
-      if (sbImg) sbImg.src = `assets/pets/${state.pet}.png`;
-      const sbName = document.getElementById("ss-sb-pet-name");
-      if (sbName) sbName.textContent = petName;
-      const sbStars = document.getElementById("ss-sb-stars");
-      if (sbStars) sbStars.textContent = String(state.stars);
-
-      // Spotlight pet details & neighbors
-      const lN = document.getElementById("ss-left-neighbor");
-      const rN = document.getElementById("ss-right-neighbor");
-      if (lN) lN.src = isFinn ? "assets/pets/corgi.png" : "assets/pets/shiba.png";
-      if (rN) rN.src = isFinn ? "assets/pets/kero.png" : "assets/pets/finn.png";
-
-      const pName = document.getElementById("ss-pet-name");
-      const pSp = document.getElementById("ss-pet-species");
-      const pIdx = document.getElementById("ss-pet-idx");
-      const pDesc = document.getElementById("ss-pet-desc");
-      if (pName) pName.textContent = petName;
-      if (pSp) pSp.textContent = species;
-      if (pIdx) pIdx.textContent = isFinn ? "16 / 45" : "4 / 45";
-      if (pDesc) {
-        if (state.row === 9 && isFinn) {
-          pDesc.textContent = "Dorsal Fin Cruise — sinks under blue pixel waves leaving only its shark fin gliding.";
-        } else {
-          pDesc.textContent = isFinn
-            ? "Cheery blue shark who zooms through ocean waves with a big grin."
-            : "Big-eared loaf dog with an unstoppable bouncy waddle.";
-        }
-      }
-
-      // Action buttons & quirk keycaps
-      const isQuirk = state.row === 9;
-      document.getElementById("ss-act-chill")?.classList.toggle("active", !isQuirk);
-      document.getElementById("ss-act-goof")?.classList.toggle("active", isQuirk);
-      const goofLbl = document.getElementById("ss-goof-label");
-      if (goofLbl) goofLbl.textContent = isQuirk ? "Goof 1/4" : "Goof";
-      document.getElementById("ss-quirk-keys")?.classList.toggle("hidden", !isQuirk);
-
-      // Bottom magnifying strip
-      document.getElementById("ss-strip-corgi")?.classList.toggle("active", !isFinn);
-      document.getElementById("ss-strip-finn")?.classList.toggle("active", isFinn);
-
-      // Accessories on Spotlight, Mirror & Desktop Satellite
-      document.getElementById("ss-main-acc")?.classList.toggle("hidden", !state.wearingBeanie);
-      document.getElementById("ss-mirror-acc")?.classList.toggle("hidden", !(state.tryingBeanie || state.wearingBeanie));
-      document.getElementById("ss-sat-acc")?.classList.toggle("hidden", !state.wearingBeanie);
-      document.getElementById("ss-sat-heart")?.classList.toggle("hidden", !state.wearingBeanie);
-
-      // Care & Wardrobe Mirror state
-      const careStars = document.getElementById("ss-care-stars");
-      if (careStars) careStars.textContent = String(state.stars);
-      document.getElementById("ss-mirror-box")?.classList.toggle("trying", state.tryingBeanie);
-      document.getElementById("ss-mirror-badge")?.classList.toggle("hidden", !state.tryingBeanie);
-      document.getElementById("ss-mirror-status")?.classList.toggle("hidden", state.tryingBeanie);
-      document.getElementById("ss-buy-row")?.classList.toggle("hidden", !state.tryingBeanie);
-
-      document.getElementById("ss-w-none")?.classList.toggle("active", !state.wearingBeanie && !state.tryingBeanie);
-      const noneSt = document.getElementById("ss-w-none-status");
-      if (noneSt) noneSt.textContent = state.wearingBeanie ? "Owned" : "Wearing";
-
-      const beanieTile = document.getElementById("ss-w-beanie");
-      const beanieSt = document.getElementById("ss-w-beanie-status");
-      if (beanieTile) {
-        beanieTile.classList.toggle("trying", state.tryingBeanie);
-        beanieTile.classList.toggle("active", state.wearingBeanie);
-      }
-      if (beanieSt) {
-        beanieSt.classList.toggle("cost", !state.tryingBeanie && !state.wearingBeanie);
-        beanieSt.textContent = state.tryingBeanie ? "Trying On" : state.wearingBeanie ? "Wearing" : "★ 25";
-      }
-
-      // Desktop Satellite caption
-      const satFoot = document.getElementById("ss-sat-foot");
-      if (satFoot) {
-        const moodWord = state.wearingBeanie ? "Wearing Beanie!" : state.row === 9 ? "Dorsal Fin Cruise" : "Chill";
-        satFoot.textContent = `${petName} · ${moodWord}`;
-      }
-
-      // Beat progress pills
-      document.querySelectorAll(".ss-beat-pill").forEach((pill) => {
-        pill.classList.toggle("active", Number(pill.dataset.beat) === state.beat);
-      });
-    }
-
-    function moveCursorTo(targetName, fx = 0.78, fy = 0.62) {
-      const target = viewport.querySelector(`[data-ss-target="${targetName}"]`);
-      if (!target || !cursorEl) return;
-      const vr = viewport.getBoundingClientRect();
-      const tr = target.getBoundingClientRect();
-      if (vr.width === 0 || tr.width === 0) return;
-      const x = tr.left - vr.left + tr.width * fx;
-      const y = tr.top - vr.top + tr.height * fy;
-      cursorEl.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    }
-
-    function sleep(ms, token) {
-      return new Promise((resolve) => {
-        setTimeout(() => resolve(state.playing && state.runToken === token), ms);
-      });
-    }
-
-    async function clickPulse(targetEl, token) {
-      if (!cursorEl) return false;
-      cursorEl.classList.add("pressing");
-      if (targetEl) targetEl.classList.add("pressed");
-      if (ringEl) {
-        ringEl.classList.remove("burst");
-        void ringEl.offsetWidth;
-        ringEl.classList.add("burst");
-      }
-      const ok = await sleep(150, token);
-      cursorEl.classList.remove("pressing");
-      if (targetEl) targetEl.classList.remove("pressed");
-      return ok;
-    }
-
-    function animateStarCount(from, to) {
-      let cur = from;
-      const step = () => {
-        if (cur <= to) {
-          state.stars = to;
-          syncUI();
-          return;
-        }
-        cur = Math.max(to, cur - 3);
-        state.stars = cur;
-        syncUI();
-        setTimeout(step, 26);
-      };
-      step();
-    }
-
-    function resetToOpening() {
-      state.pet = "corgi";
-      state.page = "pets";
-      state.row = 0;
-      state.tryingBeanie = false;
-      state.wearingBeanie = false;
-      state.stars = 54;
-      state.beat = 0;
-      syncUI();
-    }
-
-    async function runLoop(startBeat = 0) {
-      const token = ++state.runToken;
-
-      while (state.playing && state.runToken === token) {
-        // Opening calm poster frame
-        if (startBeat === 0) {
-          resetToOpening();
-          if (!(await sleep(850, token))) return;
-
-          // BEAT 1: Slide Spotlight from Corgi -> Finn
-          moveCursorTo("btn-next", 0.58, 0.58);
-          if (!(await sleep(740, token))) return;
-          if (!(await clickPulse(document.getElementById("ss-btn-next"), token))) return;
-          const wrap = document.querySelector(".ss-center-pet-wrap");
-          if (wrap) wrap.classList.add("switching");
-          if (!(await sleep(160, token))) return;
-          state.pet = "finn";
-          syncUI();
-          if (wrap) wrap.classList.remove("switching");
-          if (!(await sleep(1350, token))) return;
-        }
-
-        // BEAT 2: Trigger Finn's Silly Quirk ("Goof")
-        if (startBeat <= 1) {
-          if (startBeat === 1) {
-            resetToOpening();
-            state.pet = "finn";
-            syncUI();
-            if (!(await sleep(300, token))) return;
-          }
-          state.beat = 1;
-          syncUI();
-          moveCursorTo("btn-goof", 0.80, 0.62);
-          if (!(await sleep(740, token))) return;
-          if (!(await clickPulse(document.getElementById("ss-act-goof"), token))) return;
-          state.row = 9;
-          syncUI();
-          if (!(await sleep(2350, token))) return;
-        }
-
-        // BEAT 3: Open Care & Wardrobe Live Mirror
-        if (startBeat <= 2) {
-          if (startBeat === 2) {
-            resetToOpening();
-            state.pet = "finn";
-            state.row = 9;
-            syncUI();
-            if (!(await sleep(250, token))) return;
-          }
-          state.beat = 2;
-          syncUI();
-          moveCursorTo("nav-care", 0.82, 0.60);
-          if (!(await sleep(740, token))) return;
-          if (!(await clickPulse(document.getElementById("ss-nav-care"), token))) return;
-          state.page = "care";
-          state.row = 0;
-          syncUI();
-          if (!(await sleep(1250, token))) return;
-        }
-
-        // BEAT 4: Try On Knit Beanie -> Buy -> Desktop Satellite immediately wears it!
-        if (startBeat <= 3) {
-          if (startBeat === 3) {
-            resetToOpening();
-            state.pet = "finn";
-            state.page = "care";
-            syncUI();
-            if (!(await sleep(250, token))) return;
-          }
-          state.beat = 3;
-          syncUI();
-          moveCursorTo("tile-beanie", 0.72, 0.64);
-          if (!(await sleep(740, token))) return;
-          if (!(await clickPulse(document.getElementById("ss-w-beanie"), token))) return;
-          state.tryingBeanie = true;
-          syncUI();
-          if (!(await sleep(1300, token))) return;
-
-          moveCursorTo("btn-buy", 0.72, 0.62);
-          if (!(await sleep(700, token))) return;
-          if (!(await clickPulse(document.getElementById("ss-btn-buy"), token))) return;
-          state.tryingBeanie = false;
-          state.wearingBeanie = true;
-          animateStarCount(54, 29);
-          syncUI();
-
-          // Payoff hold (2.4s so viewer enjoys beanie-wearing Finn on Mirror + Desktop Satellite!)
-          if (!(await sleep(2400, token))) return;
-        }
-
-        // Caused clean reset: click Pets in sidebar to loop cleanly!
-        moveCursorTo("nav-pets", 0.78, 0.60);
-        if (!(await sleep(680, token))) return;
-        if (!(await clickPulse(document.getElementById("ss-nav-pets"), token))) return;
-        startBeat = 0;
-      }
-    }
-
-    // Beat pill manual jump controls
-    document.querySelectorAll(".ss-beat-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const beatIdx = Number(pill.dataset.beat) || 0;
-        state.playing = true;
-        if (toggleBtn) toggleBtn.textContent = "Pause";
-        runLoop(beatIdx);
-      });
+    shotImg?.addEventListener("click", openZoom);
+    document.getElementById("zoom-shot-btn")?.addEventListener("click", openZoom);
+    document.getElementById("lightbox-close")?.addEventListener("click", () => lightbox?.classList.add("hidden"));
+    lightbox?.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.add("hidden");
     });
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        state.playing = !state.playing;
-        toggleBtn.textContent = state.playing ? "Pause" : "Play";
-        if (state.playing) {
-          runLoop(state.beat);
-        } else {
-          state.runToken++;
-        }
-      });
-    }
-
-    if (replayBtn) {
-      replayBtn.addEventListener("click", () => {
-        state.playing = true;
-        if (toggleBtn) toggleBtn.textContent = "Pause";
-        runLoop(0);
-      });
-    }
-
-    resetToOpening();
-    requestAnimationFrame(renderStageshowSprites);
-    runLoop(0);
-  }
-
-  // 4. Interactive 45-Pet Roster
-  let fullRoster = [];
-  let selectedRosterID = "corgi";
-
-  function updateRosterDetail(pet) {
-    selectedRosterID = pet.id;
-    const idleImg = document.getElementById("detail-idle");
-    const quirkImg = document.getElementById("detail-quirk");
-    const nameEl = document.getElementById("detail-name");
-    const spEl = document.getElementById("detail-species");
-    const tagEl = document.getElementById("detail-tagline");
-
-    if (idleImg) { idleImg.src = `assets/pets/${pet.id}.png`; idleImg.alt = `${pet.name} idle`; }
-    if (quirkImg) { quirkImg.src = `assets/pets/${pet.id}_quirk.png`; quirkImg.alt = `${pet.name} quirk`; }
-    if (nameEl) nameEl.textContent = pet.name;
-    if (spEl) spEl.textContent = pet.species;
-    if (tagEl) tagEl.textContent = pet.tagline;
-
-    document.querySelectorAll(".pet-tile").forEach((tile) => {
-      tile.classList.toggle("active", tile.dataset.id === pet.id);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        lightbox?.classList.add("hidden");
+        rosterModal?.classList.add("hidden");
+      }
     });
-  }
 
-  function renderRoster(list) {
-    const grid = document.getElementById("roster-grid");
-    if (!grid) return;
-    grid.innerHTML = list
-      .map(
-        (pet) => `
-        <button type="button" class="pet-tile ${pet.id === selectedRosterID ? "active" : ""}" data-id="${pet.id}">
-          <img src="assets/pets/${pet.id}.png" alt="${pet.name}" class="px-art" loading="lazy" />
-          <strong>${pet.name}</strong>
-        </button>`
-      )
-      .join("");
-
-    grid.querySelectorAll(".pet-tile").forEach((tile) => {
-      const pet = fullRoster.find((p) => p.id === tile.dataset.id);
-      if (!pet) return;
-      const img = tile.querySelector("img");
-      tile.addEventListener("mouseenter", () => {
-        if (img) img.src = `assets/pets/${pet.id}_quirk.png`;
-      });
-      tile.addEventListener("mouseleave", () => {
-        if (img) img.src = `assets/pets/${pet.id}.png`;
-      });
-      tile.addEventListener("click", () => updateRosterDetail(pet));
-    });
-  }
-
-  async function initRoster() {
-    try {
-      const res = await fetch("assets/roster.json");
-      fullRoster = await res.json();
-      renderRoster(fullRoster);
-      const corgi = fullRoster.find((p) => p.id === "corgi") || fullRoster[0];
-      if (corgi) updateRosterDetail(corgi);
-    } catch {
-      // Fallback handled silently
-    }
-
-    const search = document.getElementById("roster-search");
-    if (search) {
-      search.addEventListener("input", () => {
-        const q = search.value.trim().toLowerCase();
-        const filtered = q
-          ? fullRoster.filter(
-              (p) =>
-                p.name.toLowerCase().includes(q) ||
-                p.species.toLowerCase().includes(q) ||
-                p.tagline.toLowerCase().includes(q)
-            )
-          : fullRoster;
-        renderRoster(filtered);
-      });
-    }
-
-    const randBtn = document.getElementById("roster-random");
-    if (randBtn) {
-      randBtn.addEventListener("click", () => {
-        if (!fullRoster.length) return;
-        const pool = fullRoster.filter((p) => p.id !== selectedRosterID);
-        const pick = pool[Math.floor(Math.random() * pool.length)] || fullRoster[0];
-        updateRosterDetail(pick);
-        const tile = document.querySelector(`.pet-tile[data-id="${pick.id}"]`);
-        if (tile) tile.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    }
-  }
-
-  // 5. Copy buttons for optional CLI hooks
-  function initCopyButtons() {
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const target = document.getElementById(btn.dataset.copy);
-        if (!target) return;
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
         try {
-          await navigator.clipboard.writeText(target.textContent || "");
+          await navigator.clipboard.writeText(el.textContent.trim());
           const orig = btn.textContent;
           btn.textContent = "Copied!";
           setTimeout(() => { btn.textContent = orig; }, 1400);
@@ -755,114 +509,97 @@
     });
   }
 
-  // 6. Live Animated Meadow Footer Pets (Corgi patrolling + butt wiggle, Pingu ice fishing, Finn bouncing!)
-  function initMeadowPets() {
-    const canvases = Array.from(document.querySelectorAll(".meadow-pet-canvas"));
-    if (!canvases.length) return;
+  // ========================================================================
+  // 6. Live Animated 3-Pet Meadow Footer
+  // ========================================================================
+  const meadowPets = [];
 
-    const actors = canvases.map((el) => {
-      const petID = el.dataset.pet || "corgi";
-      const behavior = el.dataset.behavior || "chill";
-      const sheet = new Image();
-      sheet.src = `assets/sprites/${petID}.png`;
-
-      const actor = {
-        el,
-        ctx: el.getContext("2d"),
-        sheet,
+  function initMeadowFooter() {
+    document.querySelectorAll(".meadow-pet-canvas").forEach((canvas, idx) => {
+      const petID = canvas.dataset.pet;
+      const behavior = canvas.dataset.behavior;
+      loadSpriteSheet(petID);
+      const state = {
+        canvas,
+        ctx: canvas.getContext("2d"),
+        petID,
         behavior,
-        row: behavior === "fishing" ? 9 : 0,
-        fps: behavior === "fishing" ? 4.8 : 5.2,
-        frame: Math.floor(Math.random() * 6),
-        lastFrameTs: 0,
-        lastTickTs: 0,
         offsetX: 0,
         dir: 1,
-        facingLeft: false,
-        phase: behavior === "patrol" ? "walk" : "loop",
-        phaseUntil: performance.now() + 2600,
-        jumpUntil: 0,
+        happyUntil: 0,
+        idx,
       };
-
-      el.addEventListener("click", () => {
-        actor.jumpUntil = performance.now() + 1100;
-        actor.frame = 0;
+      canvas.addEventListener("click", () => {
+        state.happyUntil = performance.now() + 1800;
       });
-      return actor;
+      meadowPets.push(state);
     });
-
-    function tickMeadow(ts) {
-      for (const a of actors) {
-        const dt = a.lastTickTs ? Math.min(0.05, (ts - a.lastTickTs) / 1000) : 0.016;
-        a.lastTickTs = ts;
-
-        if (ts < a.jumpUntil) {
-          a.row = 4; // alertJump happy hop on click!
-          a.fps = 10;
-        } else if (a.behavior === "patrol") {
-          if (ts >= a.phaseUntil) {
-            if (a.phase === "walk") {
-              a.phase = "quirk";
-              a.phaseUntil = ts + 2800;
-              a.facingLeft = false;
-            } else {
-              a.phase = "walk";
-              a.dir = a.offsetX > 36 ? -1 : a.offsetX < -8 ? 1 : -a.dir;
-              a.facingLeft = a.dir < 0;
-              a.phaseUntil = ts + 2600;
-            }
-          }
-          if (a.phase === "walk") {
-            a.row = 2; // walking side profile!
-            a.fps = 8.5;
-            a.offsetX += a.dir * 26 * dt;
-            if (a.offsetX > 72) { a.offsetX = 72; a.dir = -1; a.facingLeft = true; }
-            if (a.offsetX < -10) { a.offsetX = -10; a.dir = 1; a.facingLeft = false; }
-          } else {
-            a.row = 9; // Corgi butt wiggle quirk!
-            a.fps = 5.5;
-          }
-          a.el.style.transform = `translateX(${a.offsetX.toFixed(1)}px)`;
-        } else if (a.behavior === "fishing") {
-          a.row = 9; // Pingu ice-hole fishing!
-          a.fps = 4.6;
-        } else {
-          // Finn alternates between happy cheer & dorsal fin cruise!
-          if (ts >= a.phaseUntil) {
-            a.phase = a.phase === "quirk" ? "happy" : "quirk";
-            a.phaseUntil = ts + 3200;
-          }
-          a.row = a.phase === "quirk" ? 9 : 6;
-          a.fps = 5.8;
-        }
-
-        if (a.sheet.complete && a.sheet.naturalWidth >= 192 && a.ctx) {
-          if (ts - a.lastFrameTs >= 1000 / a.fps) {
-            a.lastFrameTs = ts;
-            a.frame = (a.frame + 1) % 6;
-          }
-          a.ctx.imageSmoothingEnabled = false;
-          a.ctx.clearRect(0, 0, 64, 64);
-          a.ctx.save();
-          if (a.facingLeft && a.row === 2) {
-            a.ctx.translate(64, 0);
-            a.ctx.scale(-1, 1);
-          }
-          a.ctx.drawImage(a.sheet, a.frame * 32, a.row * 32, 32, 32, 0, 0, 64, 64);
-          a.ctx.restore();
-        }
-      }
-      requestAnimationFrame(tickMeadow);
-    }
-
-    requestAnimationFrame(tickMeadow);
   }
 
+  // ========================================================================
+  // 7. Single Unified Animation Loop (Smooth 60fps canvas + crisp 6-FPS pixel frames)
+  // ========================================================================
+  function animationLoop(now) {
+    const frameSlow = Math.floor(now / 180) % 6;
+    const frameMed = Math.floor(now / 145) % 6;
+    const frameFast = Math.floor(now / 110) % 6;
+
+    // A. Hero BIG 144px Pet
+    if (heroCtx) {
+      let row = 0;
+      let f = frameSlow;
+      if (heroMode === "brain") { row = 6; f = frameMed; }
+      else if (heroMode === "pocket") { row = 6; f = frameMed; }
+      else if (heroMode === "alert") { row = 4; f = frameFast; }
+      else if (heroMode === "music") { row = 6; f = frameMed; }
+      else if (heroMode === "coding") { row = 3; f = frameSlow; }
+      else if (heroMode === "quirk") { row = 9 + heroQuirkCycle; f = frameMed; }
+      drawSpriteFrame(heroCtx, loadSpriteSheet(heroPetID), row, f, 144, false);
+    }
+
+    // B. 6 BIG Spotlight Animated Pets
+    for (const inst of spotlightInstances) {
+      if (!inst.ctx) continue;
+      const mode = inst.pet.modes[inst.modeIdx];
+      const f = (frameMed + inst.frameOffset) % 6;
+      drawSpriteFrame(inst.ctx, loadSpriteSheet(inst.pet.id), mode.row, f, 128, false);
+    }
+
+    // C. Full Roster Modal Live Preview
+    if (rosterCtx && selectedRosterPet && rosterModal && !rosterModal.classList.contains("hidden")) {
+      drawSpriteFrame(rosterCtx, loadSpriteSheet(selectedRosterPet.id), rosterPreviewRow, frameMed, 112, false);
+    }
+
+    // D. Meadow Footer 3 Pets
+    for (const mp of meadowPets) {
+      let row = 0;
+      let flip = false;
+      if (now < mp.happyUntil) {
+        row = 6;
+      } else if (mp.behavior === "patrol") {
+        row = 2;
+        mp.offsetX += mp.dir * 0.45;
+        if (mp.offsetX > 36) mp.dir = -1;
+        if (mp.offsetX < -24) mp.dir = 1;
+        flip = mp.dir < 0;
+        mp.canvas.style.transform = `translateX(${mp.offsetX.toFixed(1)}px)`;
+      } else if (mp.behavior === "fishing") {
+        row = 9;
+      } else {
+        row = (Math.floor(now / 4200) % 2 === 0) ? 9 : 0;
+      }
+      drawSpriteFrame(mp.ctx, loadSpriteSheet(mp.petID), row, (frameMed + mp.idx * 2) % 6, 80, flip);
+    }
+
+    requestAnimationFrame(animationLoop);
+  }
+
+  // Boot
   loadReleaseStats();
   initHeroStage();
-  initScreenshots();
-  initStageshowDemo();
-  initRoster();
-  initCopyButtons();
-  initMeadowPets();
+  initSpotlightPets();
+  initRosterModal();
+  initUIControls();
+  initMeadowFooter();
+  requestAnimationFrame(animationLoop);
 })();
