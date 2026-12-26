@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <main>
@@ -539,20 +539,18 @@
   <div class="roster-modal hidden" id="roster-modal" role="dialog" aria-modal="true" aria-label="All 45 PikoPet Companions">
     <div class="roster-modal-sheet">
       <div class="roster-modal-head">
-        <div class="roster-head-top">
-          <div>
-            <h2>All 45 Pixel Companions</h2>
-            <p>Tap any pet below to preview its live antics.</p>
-          </div>
-          <button type="button" class="modal-close-btn" id="roster-close" aria-label="Close">×</button>
+        <div class="roster-head-title">
+          <h2>All 45 Pixel Companions</h2>
+          <p>Tap any pet below to preview its live antics.</p>
         </div>
         <div class="roster-modal-controls">
           <input type="search" id="roster-search" class="pixel-input" placeholder="Search 45 pets…" aria-label="Search 45 pets" />
-          <button type="button" class="btn btn-cream btn-sm" id="roster-random">
+          <button type="button" class="btn btn-cream btn-sm roster-random-btn" id="roster-random">
             <img src="assets/props/act_dice.png" alt="" class="px-icon" />
             Random
           </button>
         </div>
+        <button type="button" class="modal-close-btn" id="roster-close" aria-label="Close">×</button>
       </div>
 
       <!-- Live Animated Preview Bar Inside Modal -->

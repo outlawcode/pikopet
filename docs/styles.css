@@ -1362,23 +1362,20 @@ canvas {
 }
 
 .roster-modal-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "title controls close";
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
+  gap: 10px 12px;
   padding: 14px 18px;
   border-bottom: 2px solid rgba(27, 23, 38, 0.12);
   background: linear-gradient(180deg, #e7f6ff 0%, var(--cream) 100%);
   flex-shrink: 0;
 }
 
-.roster-head-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex: 1 1 240px;
+.roster-head-title {
+  grid-area: title;
+  min-width: 0;
 }
 
 .roster-modal-head h2 {
@@ -1395,6 +1392,7 @@ canvas {
 }
 
 .roster-modal-controls {
+  grid-area: controls;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1403,24 +1401,51 @@ canvas {
 .pixel-input {
   font-family: inherit;
   font-size: 13px;
-  padding: 7px 11px;
+  height: 36px;
+  padding: 0 12px;
   border: 2px solid var(--ink);
   border-radius: 8px;
   background: #ffffff;
   color: var(--ink);
-  width: 170px;
+  width: 200px;
+  box-shadow: 0 2px 0 rgba(27, 23, 38, 0.12);
+}
+
+.pixel-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(71, 152, 245, 0.28);
+}
+
+.roster-random-btn {
+  height: 36px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .modal-close-btn {
-  width: 32px;
-  height: 32px;
+  grid-area: close;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 8px;
   border: 2px solid var(--ink);
   background: var(--cream);
-  font-size: 18px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 2px 0 rgba(27, 23, 38, 0.14);
+}
+
+.modal-close-btn:hover {
+  background: #fff3d1;
 }
 
 .roster-live-preview {
@@ -1603,8 +1628,13 @@ canvas {
   }
 
   .roster-modal-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title close"
+      "controls controls";
+    align-items: start;
     padding: 12px 14px;
-    gap: 8px;
+    gap: 10px;
   }
 
   .roster-modal-head h2 {
