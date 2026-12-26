@@ -6,6 +6,6 @@
   "downloadURL": "https://github.com/outlawcode/pikopet/releases/download/v1.1.0/PikoPet-Setup-1.1.0.exe",
   "portableURL": "https://github.com/outlawcode/pikopet/releases/download/v1.1.0/PikoPet-1.1.0-win-x64.zip",
   "releasePageURL": "https://github.com/outlawcode/pikopet/releases/tag/v1.1.0",
-  "sha256": "f899003a87778703c7019058e8f002b5e9e495547f12c151c6869d8540b84e45",
-  "portableSha256": "631da92e63e35d89787a8da04fa61ba24eb015dfe1cea622f60bedf760a791c3"
+  "sha256": "70f2bc731c8af45bfe377df6387f0b3d71418738c1fcda36e9d37ea750271615",
+  "portableSha256": "cc70da2cdc121a768fac1b6bc4af5c8aa719eff709a7501476f19c71d09aa20a"
 }
