@@ -607,42 +607,8 @@
     requestAnimationFrame(animationLoop);
   }
 
-  function initOSTabs() {
-    const tabs = document.querySelectorAll(".os-tab");
-    const macPanel = document.getElementById("install-panel-macos");
-    const winPanel = document.getElementById("install-panel-windows");
-    if (!tabs.length || !macPanel || !winPanel) return;
-
-    function selectOS(os) {
-      tabs.forEach((btn) => {
-        const active = btn.dataset.os === os;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      macPanel.classList.toggle("hidden", os !== "macos");
-      winPanel.classList.toggle("hidden", os !== "windows");
-    }
-
-    tabs.forEach((btn) => {
-      btn.addEventListener("click", () => selectOS(btn.dataset.os));
-    });
-
-    document.querySelectorAll("[data-os-trigger]").forEach((el) => {
-      el.addEventListener("click", () => {
-        if (el.getAttribute("href") === "#install") {
-          selectOS(el.dataset.osTrigger);
-        }
-      });
-    });
-
-    if (/Windows/i.test(navigator.userAgent || "")) {
-      selectOS("windows");
-    }
-  }
-
   // Boot
   loadReleaseStats();
-  initOSTabs();
   initHeroStage();
   initSpotlightPets();
   initRosterModal();

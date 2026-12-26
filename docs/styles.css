@@ -1055,25 +1055,70 @@ canvas {
 }
 
 /* ========================================================================
-   Install & Gatekeeper (Unboxed Clean Steps)
+   Install & Gatekeeper / SmartScreen (2 Equal macOS & Windows Columns)
    ======================================================================== */
 .install-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 36px;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
 }
 
 .install-steps {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
+}
+
+.install-col {
+  min-width: 0;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 5px 0 rgba(27, 23, 38, 0.14);
+}
+
+.install-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed rgba(27, 23, 38, 0.14);
+}
+
+.install-os-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Pixelify Sans", "Plus Jakarta Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 rgba(27, 23, 38, 0.16);
+}
+
+.install-os-mac {
+  background: var(--sunny);
+}
+
+.install-os-win {
+  background: #cde8ff;
 }
 
 .step-item {
   display: flex;
   gap: 14px;
   align-items: flex-start;
+}
+
+.step-item > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .step-num {
@@ -1089,6 +1134,10 @@ canvas {
   background: var(--sunny);
   border: 2px solid var(--ink);
   box-shadow: 0 2px 0 rgba(27, 23, 38, 0.18);
+}
+
+.step-num-win {
+  background: #cde8ff;
 }
 
 .step-item h3 {
@@ -1138,6 +1187,7 @@ canvas {
 }
 
 .hook-box {
+  margin-top: auto;
   border-top: 2px dashed rgba(27, 23, 38, 0.16);
   padding-top: 12px;
 }

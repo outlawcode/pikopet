@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <main>
@@ -336,22 +336,27 @@
       <div class="brick-cluster brick-center-r"></div>
     </div>
 
-    <!-- Installation Guide + Gatekeeper / SmartScreen (macOS & Windows) -->
+    <!-- Installation Guide + Gatekeeper / SmartScreen (macOS & Windows Side-by-Side) -->
     <section class="section section-open-warm" id="install">
       <div class="container">
         <div class="section-head section-head-row">
           <div>
             <h2>Install in 15 seconds.</h2>
-            <p class="section-sub">Lightweight native downloads for macOS 14+ and Windows 10/11 with built-in automatic updates.</p>
+            <p class="section-sub">Lightweight native downloads for macOS 14+ and Windows 10/11 with SHA-256 verified automatic updates.</p>
           </div>
-          <div class="os-tabs" role="tablist" aria-label="Operating System">
-            <button type="button" class="os-tab active" data-os="macos" role="tab" aria-selected="true">macOS</button>
-            <button type="button" class="os-tab" data-os="windows" role="tab" aria-selected="false">Windows</button>
-          </div>
+          <a class="zip-link" href="https://github.com/outlawcode/pikopet/releases" target="_blank" rel="noopener">All Releases →</a>
         </div>
 
         <div class="install-grid">
-          <div class="install-steps" id="install-panel-macos">
+          <div class="install-steps install-col" id="install-panel-macos">
+            <div class="install-col-head">
+              <div class="install-os-badge install-os-mac">
+                <img src="assets/props/act_alert.png" alt="" class="px-icon" />
+                <span>macOS</span>
+              </div>
+              <span class="pill-mono" id="install-dl-count">v1.1.0 · macOS 14+</span>
+            </div>
+
             <div class="step-item">
               <span class="step-num">1</span>
               <div>
@@ -361,7 +366,6 @@
                   <a class="btn btn-pixel btn-pixel-sm" id="install-dmg-btn" href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.dmg">
                     Download .dmg
                   </a>
-                  <span class="pill-mono" id="install-dl-count">v1.1.0</span>
                 </div>
               </div>
             </div>
@@ -404,31 +408,38 @@
             </details>
           </div>
 
-          <div class="install-steps hidden" id="install-panel-windows">
+          <div class="install-steps install-col" id="install-panel-windows">
+            <div class="install-col-head">
+              <div class="install-os-badge install-os-win">
+                <img src="assets/props/nav_activity.png" alt="" class="px-icon" />
+                <span>Windows</span>
+              </div>
+              <span class="pill-mono" id="install-win-count">v1.1.0 · Windows 10/11</span>
+            </div>
+
             <div class="step-item">
-              <span class="step-num">1</span>
+              <span class="step-num step-num-win">1</span>
               <div>
                 <h3>Download PikoPet for Windows</h3>
-                <p>Windows 10 &amp; 11 (x64 &amp; ARM64) — includes all 45 pixel pets, Pet Pocket OCR, Habit Learner, and local Brain support.</p>
+                <p>Native .NET 8 WPF app for Windows 10 &amp; 11 (x64) — includes all 45 pixel pets, Pet Pocket OCR, Habit Learner, and local Brain.</p>
                 <div class="step-actions">
                   <a class="btn btn-pixel btn-pixel-win btn-pixel-sm" id="install-win-btn" href="https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-Setup-1.1.0.exe">
                     Download .exe
                   </a>
-                  <span class="pill-mono" id="install-win-count">v1.1.0 · Windows 10/11</span>
                 </div>
               </div>
             </div>
 
             <div class="step-item">
-              <span class="step-num">2</span>
+              <span class="step-num step-num-win">2</span>
               <div>
                 <h3>Run the Pixel Installer</h3>
-                <p>Open <code>PikoPet-Setup.exe</code> and follow the quick wizard. Your pet starts automatically right beside your Windows Taskbar.</p>
+                <p>Open <code>PikoPet-Setup-1.1.0.exe</code> and follow the quick wizard. Your pet starts automatically right beside your Windows Taskbar.</p>
               </div>
             </div>
 
             <div class="step-item">
-              <span class="step-num">3</span>
+              <span class="step-num step-num-win">3</span>
               <div>
                 <h3>First launch (Windows SmartScreen)</h3>
                 <p>Because PikoPet is a free unsigned indie app, Windows Defender SmartScreen may prompt once. Click <strong>More info</strong> → <strong>Run anyway</strong> to launch.</p>
@@ -447,14 +458,6 @@
                 </div>
               </div>
             </details>
-          </div>
-
-          <div class="install-visual">
-            <img src="assets/shots/shot_dmg.png" alt="PikoPet cloud-themed pixel installer" class="dmg-img" />
-            <div class="dmg-meta-bar">
-              <span>SHA-256 verified auto-updates</span>
-              <a href="https://github.com/outlawcode/pikopet/releases" target="_blank" rel="noopener">All Releases →</a>
-            </div>
           </div>
         </div>
       </div>
@@ -579,6 +582,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
