@@ -11,7 +11,7 @@ A lightweight native 8-bit desktop companion for macOS that quietly watches back
 ![Platform](https://img.shields.io/badge/macOS-14%2B-595C63?style=flat-square&logo=apple&logoColor=white)
 ![Companions](https://img.shields.io/badge/Companions-45%20Pixel%20Pets-4BB556?style=flat-square)
 
-**[Visit Landing Page](https://outlawcode.github.io/pikopet/)** · **[Download PikoPet v1.0.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg)** · **[Direct Archive (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.zip)** — Native macOS 14+ app
+**[Visit Landing Page](https://outlawcode.github.io/pikopet/)** · **[Download PikoPet v1.1.0 (.dmg)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.dmg)** · **[Direct Archive (.zip)](https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.zip)** — Native macOS 14+ app
 
 ![PikoPet Preview](PikoPet-Preview.png)
 
@@ -90,7 +90,7 @@ A lightweight native 8-bit desktop companion for macOS that quietly watches back
 
 ## Installation & Setup
 
-1. Download **`PikoPet-1.0.0.dmg`** (or **`PikoPet-1.0.0.zip`**) from the [Latest Release](https://github.com/outlawcode/pikopet/releases/latest).
+1. Download **`PikoPet-1.1.0.dmg`** (or **`PikoPet-1.1.0.zip`**) from the [Latest Release](https://github.com/outlawcode/pikopet/releases/latest).
 2. Drag **`PikoPet.app`** into your **`/Applications`** folder and open it.
 3. **First Launch (macOS Gatekeeper):** Because PikoPet is an indie free app without a paid Apple Developer notarization ticket, macOS may block the first launch:
    - Go to **System Settings → Privacy & Security** and click **Open Anyway**.
@@ -99,7 +99,7 @@ A lightweight native 8-bit desktop companion for macOS that quietly watches back
      xattr -cr /Applications/PikoPet.app
      ```
 4. **Optional — Enable Full Cross-App Coverage:** Open **Activity** inside PikoPet and click **Grant Access…** to enable Dock badge monitoring and **Watch Window** title alerts in *System Settings → Privacy & Security → Accessibility*. Heavy CPU task detection and `~/Downloads` monitoring work automatically even without Accessibility permission.
-5. **Built-In Auto-Updates:** PikoPet checks GitHub Releases automatically in the background and lets you install new versions in one click from **About → Check for Updates** or the Menu Bar (`⌘U`).
+5. **Built-In Auto-Updates:** PikoPet checks GitHub Releases automatically in the background and lets you install new versions in one click from **About → Check for Updates** or the Menu Bar.
 
 ### Optional CLI / Agent Hooks
 
@@ -118,12 +118,20 @@ open "pikopet://done?title=Agent+needs+approval&app=Terminal&priority=urgent"
 
 ## Changelog
 
+### v1.1.0 — Local Brain, Pet Pocket & Habit Learner
+- **On-Device macOS Brain (8 Live Tools + 150+ Languages):** Ask your pet from the desktop mini chat bubble or **Brain** tab to start Pomodoro timers, add to-dos or reminders, check Apple Calendar meetings, OCR or convert files in your Pet Pocket, summarize your clipboard, open apps, or remember personal facts — with automatic per-turn language matching across 150+ world languages, plus optional Ollama / LM Studio fallback.
+- **Drag-and-Drop Pet Pocket:** Drop files directly onto your pet (it freezes and lifts an animated pixel backpack to catch them), drag files back out across Spaces, run local Vision OCR, compress JPG, resize Web 1600px, strip EXIF/GPS, merge images into PDF, or ZIP in one click — with 16-item capacity warnings and 24h auto-clean.
+- **Work & Focus Suite:** Pomodoro Focus Buddy with live countdown pill, Pet Sticky To-Do, Gentle Health Nudges (Eye Rest, Hydrate, Stretch), Local Apple Calendar Meeting Radar, RAM-only Clipboard Pocket, and 1-click `~/.zshrc` + Claude Code Terminal Hooks.
+- **2-Day Local Habit Learner:** Dedicated **Habits** tab observes your daily app rhythm, workday start/lunch/wrap-up, Focus & Music hours, and always-on apps — then starts reminding gently after 2 days.
+- **4 Species-Matched Dishes & Do-Not-Disturb Eating:** Every one of the 45 companions now has 4 tailored foods and finishes its current meal undisturbed before accepting another snack.
+- **Studio Stage, Hover Freeze & Per-App Watch Options:** Open stage with twin criss-crossing 8-bit spotlights, automatic random idle quirks for the selected pet, instant hover freeze with an animated pointing hand, custom circular pixel header controls, and per-app watch options (Dock badge, background work, popups).
+
 ### v1.0.0 — Initial macOS Release
 - **45 Hand-Crafted 8-Bit Companions:** Full 13-action × 6-frame sprite sheets (3,510 frames total), with **Corgi** as default plus 44 diverse animals including **Finn** (Shark), **Moomoo** (Hippo), **Tora** (Tiger), **Kiki** (Monkey), **Leo** (Lion), **Peanut** (Elephant), **Koko** (Koala), **Gigi** (Giraffe), **Pochi** (Piglet), **Milky** (Cow), **Fluff** (Sheep), **Snap** (Crocodile), **Moby** (Blue Whale), **Fawn** (Deer), **Bandit** (Raccoon), **Coco** (Alpaca), and more.
 - **180 Unique Idle Quirks:** 4 distinct, automatically rotating silly antics per pet.
 - **Pixel RPG Speech Bubbles & Multi-Task Stack:** Crisp 8-bit speech bubbles, isolated dismiss `×` buttons, and animated envelope stacks hugged by your pet when multiple tasks complete together.
 - **Universal macOS Watchers & Auto-Hide:** Native CPU completion watcher, `~/Downloads` watcher, Dock badge & Watch Window monitor, battery/late-night awareness, and CoreAudio mic + screen-sharing meeting auto-hide.
-- **Independent Living Companion & Try-On Wardrobe:** Separate Stars, Hunger, Mood, frameless animated Play Habitats, and safe Try-On → Buy accessories for all 30 pets.
+- **Independent Living Companion & Try-On Wardrobe:** Separate Stars, Hunger, Mood, frameless animated Play Habitats, and safe Try-On → Buy accessories for all 45 pets.
 - **Custom Corgi Mail Carrier Branding & Built-In Updates:** Native `.icns` App/Dock icon, Retina Light/Dark Menu Bar Corgi icon, Help & About views, and automatic GitHub Releases updates.
 
 ---

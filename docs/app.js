@@ -1,7 +1,7 @@
 (() => {
   const REPO = "outlawcode/pikopet";
-  const FALLBACK_DMG = "https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.dmg";
-  const FALLBACK_ZIP = "https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.0.0.zip";
+  const FALLBACK_DMG = "https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.dmg";
+  const FALLBACK_ZIP = "https://github.com/outlawcode/pikopet/releases/latest/download/PikoPet-1.1.0.zip";
 
   // Spritesheet layout: 6 columns (frames 0..5) x 13 rows (32x32 each)
   // 0:idle, 1:sleeping, 2:walking, 3:watching, 4:alertJump, 5:urgent, 6:happy, 7:eating, 8:dangle, 9..12:quirk1..4
@@ -62,7 +62,7 @@
       }
 
       const latest = releases[0];
-      const tag = latest.tag_name || "v1.0.0";
+      const tag = latest.tag_name || "v1.1.0";
       const dmgAsset = (latest.assets || []).find((a) => a.name.endsWith(".dmg"));
       const zipAsset = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
 
@@ -87,7 +87,7 @@
       renderLiveChangelog(releases);
     } catch {
       if (dlText) dlText.textContent = "macOS 14+ · Free";
-      if (installCount) installCount.textContent = "v1.0.0 · macOS 14+";
+      if (installCount) installCount.textContent = "v1.1.0 · macOS 14+";
       for (const id of ["hero-dmg-btn", "nav-download", "install-dmg-btn"]) {
         const el = document.getElementById(id);
         if (el && !el.href) el.href = FALLBACK_DMG;
